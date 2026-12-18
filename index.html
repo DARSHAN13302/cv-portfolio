@@ -65,6 +65,7 @@
     .nav-links a:hover { color: var(--accent); }
     .menu-button { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px; padding: 8px 11px; }
     .hero { padding: 94px 0 86px; position: relative; }
+    .profile-photo { width: 92px; height: 92px; display: block; border-radius: 50%; object-fit: cover; border: 2px solid rgba(115,224,193,.65); box-shadow: 0 0 0 7px rgba(115,224,193,.07); margin: 0 0 24px; }
     .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 54px; }
     .eyebrow, .kicker { font: 11px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); }
     h1 { font-size: clamp(42px, 6.3vw, 76px); letter-spacing: -.065em; line-height: 1.04; margin: 18px 0 22px; max-width: 790px; }
@@ -129,6 +130,8 @@
     .filter[aria-pressed="true"] { background: rgba(115,224,193,.12); color: var(--accent); border-color: rgba(115,224,193,.42); }
     .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .project-card { padding: 23px; display: flex; flex-direction: column; min-height: 260px; transition: transform .2s ease, border-color .2s ease; }
+    .project-image { height: 142px; margin: -23px -23px 20px; overflow: hidden; border-radius: 20px 20px 0 0; background: #102332; }
+    .project-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
     .project-card:hover { transform: translateY(-3px); border-color: rgba(115,224,193,.35); }
     .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .project-kind { color: var(--accent-2); font: 10px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .1em; }
@@ -244,6 +247,7 @@
     <section class="hero" id="home">
       <div class="shell hero-grid">
         <div>
+          <img class="profile-photo" src="https://avatars.githubusercontent.com/u/88790188?v=4" alt="Profile picture of Darshan S S" width="92" height="92">
           <div class="eyebrow">Electronics & Communication Engineering · PES University</div>
           <h1>Building practical software.<br><span class="gradient">Learning how systems stay secure.</span></h1>
           <p class="lead">I’m Darshan — an ECE graduate exploring full-stack development, cybersecurity, cloud and DevOps, and digital systems. I learn by building, testing, documenting limitations, and sharing what I’m working on.</p>
@@ -341,6 +345,7 @@
         </div>
         <div class="projects-grid" id="projectGrid">
           <article class="project-card" data-tags="security software">
+            <div class="project-image"><img src="assets/aegisops-cover.svg" alt="AegisOps security operations project cover" loading="lazy"></div>
             <div class="project-top"><span class="project-kind">Security operations</span><span class="status">Client-side simulation</span></div>
             <h3>AegisOps</h3>
             <p>A defensive-first security operations interface exploring alert review, audit filtering and export, analytics, incident lifecycle, identity, endpoint/network, vulnerability and assurance workflows.</p>
@@ -350,6 +355,7 @@
           </article>
 
           <article class="project-card" data-tags="software security">
+            <div class="project-image"><img src="assets/societydesk-cover.svg" alt="SocietyDesk secure community platform cover" loading="lazy"></div>
             <div class="project-top"><span class="project-kind">Secure society platform</span><span class="status">Early development</span></div>
             <h3>SocietyDesk</h3>
             <p>A secure, AI-assisted management platform case study for apartment communities. The current v0.1.x work includes invite-code registration, committee approval, role checks, tenant isolation, audit logs, security headers, rate limiting and structured logging.</p>
@@ -359,6 +365,7 @@
           </article>
 
           <article class="project-card" data-tags="software prototype">
+            <div class="project-image"><img src="assets/spoke-cover.svg" alt="Spoke bicycle parking prototype cover" loading="lazy"></div>
             <div class="project-top"><span class="project-kind">Campus mobility</span><span class="status">Frontend prototype</span></div>
             <h3>Spoke · Bicycle Parking</h3>
             <p>A mobile-first student experience for exploring sample campus bicycle-parking locations and walking through a reservation journey, with search, filters, details and a simulated confirmation ticket.</p>
