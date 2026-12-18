@@ -1,799 +1,539 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Darshan S S · Full Stack Developer · CV Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --primary: #2563EB;
-            --secondary: #7C3AED;
-            --accent: #EC4899;
-            --bg: #0F172A;
-            --bg-card: rgba(30, 41, 59, 0.6);
-            --text: #F8FAFC;
-            --text-secondary: #94A3B8;
-            --border: rgba(255,255,255,0.05);
-        }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-        
-        /* Navigation */
-        .navbar {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 1000;
-            padding: 0.8rem 0;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-            transition: all 0.3s ease;
-        }
-        .navbar.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.4); }
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 1.25rem;
-            color: var(--text);
-        }
-        .logo-icon { font-size: 1.5rem; color: var(--primary); }
-        .logo-text {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .nav-menu { display: flex; gap: 2rem; list-style: none; }
-        .nav-link {
-            text-decoration: none;
-            color: var(--text-secondary);
-            font-weight: 500;
-            font-size: 0.85rem;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        .nav-link:hover, .nav-link.active { color: var(--text); }
-        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
-        .nav-toggle span { width: 28px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s ease; }
-        .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
-        .nav-toggle.active span:nth-child(2) { opacity: 0; }
-        .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
-        @media (max-width:768px) {
-            .nav-menu {
-                position: fixed;
-                top: 0; right: -100%;
-                width: 75%; height: 100vh;
-                background: #1E293B;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 2rem;
-                transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
-            }
-            .nav-menu.active { right: 0; }
-            .nav-toggle { display: flex; z-index: 1001; }
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 6rem 2rem 4rem;
-            background: radial-gradient(ellipse at 30% 40%, rgba(37,99,235,0.08) 0%, transparent 60%),
-                        radial-gradient(ellipse at 70% 60%, rgba(124,58,237,0.06) 0%, transparent 50%),
-                        var(--bg);
-        }
-        .hero-content { max-width: 800px; }
-        .hero-profile {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-        }
-        .hero-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: white;
-            font-weight: 800;
-            border: 3px solid rgba(255,255,255,0.1);
-            flex-shrink: 0;
-        }
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(37,99,235,0.12);
-            border: 1px solid rgba(37,99,235,0.15);
-            padding: 0.4rem 1.2rem;
-            border-radius: 100px;
-            font-size: 0.8rem;
-            color: #93C5FD;
-        }
-        .badge-dot {
-            width: 8px; height: 8px;
-            background: #22C55E;
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0%,100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.7); }
-        }
-        .hero h1 { font-size: 3.5rem; font-weight: 900; line-height: 1.1; }
-        .hero h1 .gradient {
-            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero .title-sub {
-            font-size: 1.3rem; font-weight: 400; color: var(--text-secondary);
-            margin: 0.5rem 0 1rem;
-        }
-        .hero p { font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; line-height: 1.8; }
-        .hero-stats { display: flex; gap: 3rem; margin-top: 2rem; flex-wrap: wrap; }
-        .stat-number {
-            font-size: 2.5rem; font-weight: 800;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .stat-label { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
-        .btn {
-            display: inline-flex; align-items: center; gap: 0.75rem;
-            padding: 0.9rem 2.2rem; border-radius: 12px;
-            text-decoration: none; font-weight: 600; font-size: 1rem;
-            transition: all 0.3s; cursor: pointer; border: none;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: var(--text); box-shadow: 0 4px 25px rgba(37,99,235,0.35);
-        }
-        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 45px rgba(37,99,235,0.45); }
-        .btn-secondary {
-            background: rgba(255,255,255,0.04); color: var(--text);
-            border: 2px solid rgba(255,255,255,0.08);
-        }
-        .btn-secondary:hover { border-color: var(--primary); background: rgba(37,99,235,0.08); transform: translateY(-3px); }
-        .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; margin: 2rem 0; }
-
-        /* Sections */
-        .section { padding: 4rem 0; border-top: 1px solid var(--border); }
-        .section-title {
-            font-size: 2.5rem; font-weight: 800; margin-bottom: 2rem;
-            text-align: center;
-        }
-        .section-title .gradient {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Image Cards */
-        .img-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-        .img-card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .img-card:hover { transform: translateY(-4px); border-color: rgba(37,99,235,0.3); }
-        .img-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            background: #1E293B;
-        }
-        .img-card .placeholder-img {
-            width: 100%;
-            height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            background: linear-gradient(135deg, #1E293B, #2D3748);
-        }
-        .img-card .info { padding: 1rem; }
-        .img-card .info h4 { font-size: 1.1rem; font-weight: 700; }
-        .img-card .info p { color: var(--text-secondary); font-size: 0.9rem; }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-        .skill-card {
-            background: var(--bg-card);
-            padding: 1.5rem;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .skill-card:hover { transform: translateY(-4px); border-color: rgba(37,99,235,0.3); }
-        .skill-card h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
-        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-        .skill-tags span {
-            background: rgba(37,99,235,0.1);
-            color: #60A5FA;
-            padding: 0.2rem 0.8rem;
-            border-radius: 100px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-        .skill-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
-
-        /* Certificate Grid */
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-        .cert-card {
-            background: var(--bg-card);
-            padding: 1.5rem;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            text-align: center;
-            transition: all 0.3s;
-        }
-        .cert-card:hover { transform: translateY(-4px); border-color: rgba(37,99,235,0.3); }
-        .cert-card .cert-icon { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
-        .cert-card h4 { font-size: 1rem; font-weight: 700; }
-        .cert-card .issuer { color: var(--text-secondary); font-size: 0.85rem; }
-        .cert-card .date { color: var(--primary); font-size: 0.8rem; font-weight: 600; }
-
-        /* Experience */
-        .exp-item {
-            background: var(--bg-card);
-            padding: 1.5rem;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            margin-bottom: 1rem;
-            transition: all 0.3s;
-        }
-        .exp-item:hover { border-color: rgba(37,99,235,0.3); }
-        .exp-item h4 { font-size: 1.2rem; font-weight: 700; }
-        .exp-item .company { color: var(--primary); font-weight: 600; }
-        .exp-item .date { color: var(--text-secondary); font-size: 0.85rem; }
-        .exp-item ul { padding-left: 1.5rem; color: var(--text-secondary); margin-top: 0.5rem; }
-
-        /* Education */
-        .edu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-        .edu-card {
-            background: var(--bg-card);
-            padding: 1.5rem;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-        }
-        .edu-card h4 { font-size: 1.1rem; font-weight: 700; }
-        .edu-card .inst { color: var(--text-secondary); }
-        .edu-card .year { color: var(--primary); font-weight: 600; font-size: 0.9rem; }
-
-        /* Languages */
-        .lang-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 1rem;
-        }
-        .lang-item {
-            background: var(--bg-card);
-            padding: 1rem;
-            border-radius: 12px;
-            text-align: center;
-            border: 1px solid var(--border);
-        }
-        .lang-item .flag { font-size: 2rem; display: block; }
-        .lang-item .name { font-weight: 600; }
-        .lang-item .level { color: var(--text-secondary); font-size: 0.85rem; }
-
-        /* Social Links */
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin: 1.5rem 0;
-        }
-        .social-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text);
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-        .social-link:hover { border-color: var(--primary); transform: translateY(-2px); }
-
-        @media (max-width:768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .hero .title-sub { font-size: 1.2rem; }
-            .hero-stats { gap: 1.5rem; }
-            .stat-number { font-size: 2rem; }
-            .skills-grid { grid-template-columns: 1fr; }
-            .edu-grid { grid-template-columns: 1fr; }
-            .hero-profile { flex-direction: column; text-align: center; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131d">
+  <meta name="description" content="Darshan S S — Electronics and Communication Engineering graduate exploring full-stack software development, cybersecurity, cloud, DevOps and digital systems. Explore projects, experience and learning profiles.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Darshan S S | Software • Security • Systems">
+  <meta property="og:description" content="Projects, technical learning and professional profiles of Darshan S S.">
+  <meta property="og:url" content="https://darshan13302.github.io/cv-portfolio/">
+  <meta name="twitter:card" content="summary">
+  <title>Darshan S S | Software • Security • Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07131d;
+      --panel: #0c1b27;
+      --panel-2: #102332;
+      --text: #eef5f6;
+      --muted: #9bb0b7;
+      --faint: #6f858e;
+      --line: rgba(191, 224, 226, .13);
+      --accent: #73e0c1;
+      --accent-2: #77b9f7;
+      --warm: #f0c58c;
+      --max: 1120px;
+      --radius: 20px;
+      --shadow: 0 24px 70px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; background:
+        radial-gradient(900px 600px at 90% -10%, rgba(61, 139, 153, .14), transparent 60%),
+        radial-gradient(800px 500px at -15% 22%, rgba(65, 119, 164, .12), transparent 62%),
+        var(--bg);
+      color: var(--text); font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    button { font: inherit; }
+    .skip { position: absolute; top: -60px; left: 16px; z-index: 99; padding: 10px 14px; background: var(--accent); color: #07131d; border-radius: 8px; }
+    .skip:focus { top: 12px; }
+    .shell { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(7,19,29,.83); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px;
+      background: linear-gradient(140deg, rgba(115,224,193,.22), rgba(119,185,247,.18));
+      border: 1px solid rgba(115,224,193,.35); color: var(--accent); font-family: "DM Mono", monospace;
+      font-size: 13px;
+    }
+    .brand small { display: block; color: var(--faint); font: 10px "DM Mono", monospace; letter-spacing: .13em; margin-top: -2px; }
+    .nav-links { display: flex; align-items: center; gap: 23px; }
+    .nav-links a { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-button { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px; padding: 8px 11px; }
+    .hero { padding: 94px 0 86px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 54px; }
+    .eyebrow, .kicker { font: 11px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); }
+    h1 { font-size: clamp(42px, 6.3vw, 76px); letter-spacing: -.065em; line-height: 1.04; margin: 18px 0 22px; max-width: 790px; }
+    .gradient { background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: #b8c9cd; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.85; max-width: 700px; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border-radius: 999px; padding: 12px 18px; font-size: 12px; font-weight: 800;
+      border: 1px solid var(--line); transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { color: #052019; background: var(--accent); border-color: var(--accent); }
+    .button.secondary { color: var(--text); background: rgba(255,255,255,.025); }
+    .button.secondary:hover { border-color: rgba(115,224,193,.55); }
+    .side-card {
+      padding: 24px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(155deg, rgba(16,35,50,.94), rgba(9,25,37,.9)); box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .side-card:before { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; right: -72px; top: -78px; border: 1px solid rgba(115,224,193,.2); box-shadow: 0 0 0 18px rgba(115,224,193,.025), 0 0 0 38px rgba(115,224,193,.018); }
+    .terminal-top { display: flex; align-items: center; justify-content: space-between; color: var(--faint); font: 10px "DM Mono", monospace; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .lights { display: flex; gap: 5px; }
+    .lights i { width: 7px; height: 7px; border-radius: 50%; display: block; background: #54717b; }
+    .terminal-code { font: 12px/2 "DM Mono", monospace; color: var(--muted); margin-top: 16px; }
+    .terminal-code b { color: var(--accent); font-weight: 500; }
+    .terminal-code strong { color: var(--accent-2); font-weight: 500; }
+    .focus-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+    .focus-list li { display: flex; align-items: center; gap: 11px; color: #c5d4d7; font-size: 12px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgba(115,224,193,.6); flex: 0 0 auto; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    .pill { display: inline-flex; border: 1px solid var(--line); border-radius: 100px; padding: 6px 10px; color: var(--muted); font: 10px "DM Mono", monospace; }
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -.05em; margin: 8px 0 0; }
+    .section-intro { max-width: 470px; color: var(--muted); font-size: 13px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .text-card, .focus-card, .project-card, .timeline-card, .credential-card, .link-card {
+      border: 1px solid var(--line); background: rgba(12,27,39,.76); border-radius: var(--radius);
+    }
+    .text-card { padding: 25px; color: #b8c8cc; font-size: 13px; }
+    .text-card p { margin: 0 0 13px; }
+    .text-card p:last-child { margin-bottom: 0; }
+    .fact-list { display: grid; gap: 0; }
+    .fact { display: flex; justify-content: space-between; gap: 15px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .fact:first-child { padding-top: 0; }
+    .fact:last-child { border: 0; padding-bottom: 0; }
+    .fact span { color: var(--faint); }
+    .fact strong { color: #dce8e9; text-align: right; font-weight: 700; }
+    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .focus-card { padding: 21px; }
+    .focus-card .index { color: var(--accent); font: 11px "DM Mono", monospace; }
+    .focus-card h3 { font-size: 17px; margin: 16px 0 8px; letter-spacing: -.03em; }
+    .focus-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.8; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .tag { background: rgba(119,185,247,.08); border: 1px solid rgba(119,185,247,.13); padding: 5px 8px; border-radius: 7px; color: #a9c8dc; font: 10px "DM Mono", monospace; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .filter {
+      color: var(--muted); background: transparent; border: 1px solid var(--line); padding: 8px 12px;
+      border-radius: 100px; font-size: 11px; cursor: pointer;
+    }
+    .filter[aria-pressed="true"] { background: rgba(115,224,193,.12); color: var(--accent); border-color: rgba(115,224,193,.42); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .project-card { padding: 23px; display: flex; flex-direction: column; min-height: 260px; transition: transform .2s ease, border-color .2s ease; }
+    .project-card:hover { transform: translateY(-3px); border-color: rgba(115,224,193,.35); }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .project-kind { color: var(--accent-2); font: 10px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .1em; }
+    .status { color: var(--warm); font: 9px "DM Mono", monospace; border: 1px solid rgba(240,197,140,.22); border-radius: 100px; padding: 5px 8px; white-space: nowrap; }
+    .project-card h3 { font-size: 22px; letter-spacing: -.04em; margin: 18px 0 9px; }
+    .project-card p { color: var(--muted); font-size: 12px; line-height: 1.85; margin: 0; }
+    .project-card .note { color: #8fa4aa; font-size: 11px; margin-top: 10px; }
+    .project-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 20px; }
+    .project-bottom a { color: var(--accent); font-size: 11px; font-weight: 800; }
+    .project-bottom span { color: var(--faint); font: 10px "DM Mono", monospace; }
+    .timeline { display: grid; gap: 12px; }
+    .timeline-card { padding: 20px 22px; display: grid; grid-template-columns: 170px 1fr; gap: 22px; }
+    .timeline-date { color: var(--accent); font: 11px "DM Mono", monospace; padding-top: 3px; }
+    .timeline-card h3 { margin: 0 0 4px; font-size: 15px; }
+    .timeline-card .org { color: var(--accent-2); font-size: 11px; font-weight: 700; }
+    .timeline-card p { color: var(--muted); font-size: 12px; margin: 8px 0 0; line-height: 1.8; }
+    .education { display: grid; grid-template-columns: 1.2fr .8fr; gap: 14px; margin-top: 15px; }
+    .education .timeline-card { grid-template-columns: 1fr; gap: 5px; }
+    .skill-columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .skill-panel { border: 1px solid var(--line); background: rgba(12,27,39,.76); border-radius: var(--radius); padding: 22px; }
+    .skill-panel h3 { font-size: 15px; margin: 0 0 7px; }
+    .skill-panel p { color: var(--muted); font-size: 11px; margin: 0 0 15px; }
+    .skill-panel .tag-row { margin-top: 0; }
+    .credentials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .credential-card { padding: 19px; }
+    .credential-card .issuer { color: var(--accent); font: 10px "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .credential-card h3 { font-size: 14px; line-height: 1.4; margin: 9px 0 7px; }
+    .credential-card p { color: var(--muted); font-size: 11px; margin: 0; line-height: 1.7; }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; color: var(--accent-2); font-size: 11px; font-weight: 700; }
+    details ul { color: var(--muted); font-size: 11px; padding-left: 18px; line-height: 1.9; }
+    .links-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .link-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; transition: border-color .2s ease, transform .2s ease; }
+    .link-card:hover { border-color: rgba(115,224,193,.42); transform: translateY(-2px); }
+    .link-card strong { display: block; font-size: 12px; }
+    .link-card small { display: block; color: var(--faint); font: 9px "DM Mono", monospace; margin-top: 3px; }
+    .link-arrow { color: var(--accent); font-size: 15px; }
+    .contact-box { padding: clamp(24px, 5vw, 48px); border-radius: 24px; border: 1px solid rgba(115,224,193,.22); background: linear-gradient(120deg, rgba(115,224,193,.09), rgba(119,185,247,.07)); display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .contact-box h2 { max-width: 560px; }
+    .contact-box p { color: var(--muted); font-size: 12px; margin-bottom: 0; }
+    footer { padding: 25px 0 38px; color: var(--faint); font: 10px "DM Mono", monospace; }
+    footer .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .disclaimer { color: #81979e; font-size: 10px; margin-top: 18px; max-width: 880px; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .side-card { max-width: 550px; }
+      .links-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 30px, var(--max)); }
+      .nav { min-height: 64px; }
+      .menu-button { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 18px 22px 22px; background: rgba(7,19,29,.98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 66px 0 58px; }
+      section { padding: 57px 0; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 14px; }
+      .about-grid, .focus-grid, .projects-grid, .skill-columns, .credentials, .education { grid-template-columns: 1fr; }
+      .timeline-card { grid-template-columns: 1fr; gap: 6px; }
+      .links-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-box { display: block; }
+      .contact-box .button { margin-top: 20px; }
+    }
+    @media (max-width: 390px) {
+      .links-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 41px; }
+      .hero-actions .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Darshan S S",
+    "email": "mailto:darshan13302@gmail.com",
+    "url": "https://darshan13302.github.io/cv-portfolio/",
+    "alumniOf": {"@type":"CollegeOrUniversity","name":"PES University"},
+    "sameAs": [
+      "https://github.com/DARSHAN13302",
+      "https://www.linkedin.com/in/darshan-ss-dss/",
+      "https://www.hackerrank.com/profile/pes1ug20ec352",
+      "https://leetcode.com/u/darshan13302/",
+      "https://www.geeksforgeeks.org/profile/pes1ug20ec352",
+      "https://www.freecodecamp.org/soshida",
+      "https://tryhackme.com/p/pes1ug20ec352",
+      "https://bsky.app/profile/dss20ec352.bsky.social",
+      "https://x.com/DarshanPes13302"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#home" aria-label="Darshan S S home">
+        <span class="brand-mark">DSS</span>
+        <span>Darshan S S<small>SOFTWARE · SECURITY · SYSTEMS</small></span>
+      </a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+        <a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#profiles">Profiles</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#" class="nav-logo">
-                <span class="logo-icon">◆</span>
-                <span class="logo-text">DARSHAN S S</span>
-            </a>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#certificates" class="nav-link">Certificates</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="nav-toggle" id="navToggle">
-                <span></span><span></span><span></span>
-            </div>
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">Electronics & Communication Engineering · PES University</div>
+          <h1>Building practical software.<br><span class="gradient">Learning how systems stay secure.</span></h1>
+          <p class="lead">I’m Darshan — an ECE graduate exploring full-stack development, cybersecurity, cloud and DevOps, and digital systems. I learn by building, testing, documenting limitations, and sharing what I’m working on.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="mailto:darshan13302@gmail.com">Contact me <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="meta-row">
+            <span class="pill">Bengaluru, India</span>
+            <span class="pill">Entry-level opportunities</span>
+            <span class="pill">Soshida · online handle</span>
+          </div>
         </div>
-    </nav>
-
-    <!-- Hero -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-profile">
-                <div class="hero-avatar">DS</div>
-                <div>
-                    <div class="hero-badge">
-                        <span class="badge-dot"></span>
-                        Full Stack Developer · AI/ML Engineer
-                    </div>
-                </div>
-            </div>
-            <h1>
-                <span class="gradient">Darshan S S</span>
-            </h1>
-            <div class="title-sub">B.Tech Electronics & Communication · PES University</div>
-            <p>Full Stack Developer | AI/ML Engineer | 9+ Projects | 40+ Technologies</p>
-            <div class="hero-stats">
-                <div><div class="stat-number">9+</div><div class="stat-label">Projects</div></div>
-                <div><div class="stat-number">40+</div><div class="stat-label">Technologies</div></div>
-                <div><div class="stat-number">6</div><div class="stat-label">Languages</div></div>
-            </div>
-            <div class="btn-group">
-                <a href="#projects" class="btn btn-primary">View Projects</a>
-                <a href="#contact" class="btn btn-secondary">Contact Me</a>
-            </div>
-        </div>
+        <aside class="side-card" aria-label="Current technical focus">
+          <div class="terminal-top"><span>PROFILE / CURRENT FOCUS</span><span class="lights"><i></i><i></i><i></i></span></div>
+          <div class="terminal-code">
+            <div><b>$ whoami</b></div>
+            <div>Darshan S S</div>
+            <div><b>$ focus --now</b></div>
+            <div><strong>01</strong> Full-stack foundations</div>
+            <div><strong>02</strong> Defensive security workflows</div>
+            <div><strong>03</strong> Cloud & deployment practice</div>
+            <div><strong>04</strong> Digital design / Verilog</div>
+          </div>
+          <ul class="focus-list">
+            <li><span class="dot"></span>Build and improve real project repositories</li>
+            <li><span class="dot"></span>Practice coding and security labs</li>
+            <li><span class="dot"></span>Document what works — and what does not</li>
+          </ul>
+        </aside>
+      </div>
     </section>
 
-    <!-- Education Section -->
-    <section id="education" class="section">
-        <div class="container">
-            <h2 class="section-title">Education & <span class="gradient">Institutions</span></h2>
-            
-            <!-- Images Grid -->
-            <div class="img-grid" style="margin-bottom:2rem;">
-                <div class="img-card">
-                    <div class="placeholder-img">🏛️</div>
-                    <div class="info">
-                        <h4>PES University</h4>
-                        <p>B.Tech Electronics & Communication · 2020-2026</p>
-                        <p style="color:var(--text-secondary);font-size:0.85rem;">Bangalore, Karnataka</p>
-                    </div>
-                </div>
-                <div class="img-card">
-                    <div class="placeholder-img">🎓</div>
-                    <div class="info">
-                        <h4>Morarji Desai Science PU College</h4>
-                        <p>Pre-University (Science) · 2018-2020</p>
-                        <p style="color:var(--text-secondary);font-size:0.85rem;">Hassan, Karnataka · 88.50%</p>
-                    </div>
-                </div>
-                <div class="img-card">
-                    <div class="placeholder-img">📚</div>
-                    <div class="info">
-                        <h4>Morarji Desai Residential School</h4>
-                        <p>SSLC · 2018</p>
-                        <p style="color:var(--text-secondary);font-size:0.85rem;">Sakaleshpur, Karnataka · 89.92%</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="edu-grid">
-                <div class="edu-card">
-                    <h4>B.Tech Electronics & Communication</h4>
-                    <div class="inst">PES University, Bangalore</div>
-                    <div class="year">2020-2026 · CGPA: 6.0</div>
-                    <div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.3rem;">
-                        <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.1rem 0.6rem;border-radius:100px;font-size:0.7rem;">Network Analysis</span>
-                        <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.1rem 0.6rem;border-radius:100px;font-size:0.7rem;">Signal Systems</span>
-                        <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.1rem 0.6rem;border-radius:100px;font-size:0.7rem;">Digital Signal Processing</span>
-                    </div>
-                </div>
-                <div class="edu-card">
-                    <h4>Pre-University (Science)</h4>
-                    <div class="inst">Morarji Desai Science PU College, Hassan</div>
-                    <div class="year">2018-2020 · 88.50%</div>
-                    <div style="margin-top:0.5rem;color:var(--text-secondary);font-size:0.9rem;">Physics, Chemistry, Mathematics, Biology</div>
-                </div>
-                <div class="edu-card">
-                    <h4>SSLC</h4>
-                    <div class="inst">Morarji Desai Residential School, Sakaleshpur</div>
-                    <div class="year">2018 · 89.92%</div>
-                </div>
-            </div>
+    <section id="about">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="kicker">01 / About</div><h2>A systems-minded builder.</h2></div>
+          <p class="section-intro">An engineering background, practical software projects, and a growing focus on secure and reliable applications.</p>
         </div>
+        <div class="about-grid">
+          <div class="text-card">
+            <p>I completed a Bachelor of Technology in Electronics and Communication Engineering at PES University. My interests span software engineering and the systems beneath it — application architecture, APIs, databases, security controls, networking, and digital design.</p>
+            <p>My portfolio is a work log as much as a showcase: prototypes are labeled as prototypes, planned work is labeled as planned, and project claims are kept tied to repository documentation.</p>
+            <p>I’m looking for opportunities where I can contribute, learn from experienced engineers, and keep improving my development and problem-solving fundamentals.</p>
+          </div>
+          <div class="text-card">
+            <div class="fact"><span>Education</span><strong>B.Tech · ECE</strong></div>
+            <div class="fact"><span>University</span><strong>PES University</strong></div>
+            <div class="fact"><span>Graduation</span><strong>July 2026</strong></div>
+            <div class="fact"><span>Academic result</span><strong>CGPA 6.00 / 10.00</strong></div>
+            <div class="fact"><span>Primary location</span><strong>Bengaluru, India</strong></div>
+            <div class="fact"><span>Public code</span><strong><a href="https://github.com/DARSHAN13302" target="_blank" rel="noreferrer">github.com/DARSHAN13302 ↗</a></strong></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section" style="background:linear-gradient(180deg, #0F172A 0%, #1E293B 100%);">
-        <div class="container">
-            <h2 class="section-title">Technical <span class="gradient">Skills</span></h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <span class="skill-icon">🎨</span>
-                    <h4>Frontend Development</h4>
-                    <p style="color:var(--text-secondary);font-size:0.9rem;">HTML5, CSS3, JavaScript ES6+, TypeScript</p>
-                    <div class="skill-tags">
-                        <span>React.js</span><span>Vue.js/Nuxt.js</span><span>Angular</span>
-                        <span>Tailwind CSS</span><span>Material UI</span><span>Shadcn UI</span>
-                        <span>Bootstrap</span><span>Redux Toolkit</span><span>Zustand</span>
-                        <span>Context API</span><span>TanStack Query</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <span class="skill-icon">⚙️</span>
-                    <h4>Backend Development</h4>
-                    <p style="color:var(--text-secondary);font-size:0.9rem;">Node.js, Python, Java, Go, C# (.NET)</p>
-                    <div class="skill-tags">
-                        <span>Express.js</span><span>NestJS</span><span>Fastify</span>
-                        <span>Django</span><span>FastAPI</span><span>Flask</span>
-                        <span>Spring Boot</span><span>REST APIs</span><span>GraphQL</span>
-                        <span>WebSockets</span><span>gRPC</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <span class="skill-icon">🗄️</span>
-                    <h4>Databases & Data Management</h4>
-                    <p style="color:var(--text-secondary);font-size:0.9rem;">SQL, NoSQL, ORMs</p>
-                    <div class="skill-tags">
-                        <span>PostgreSQL</span><span>MySQL</span><span>SQLite</span>
-                        <span>MongoDB</span><span>Redis</span><span>DynamoDB</span>
-                        <span>Prisma</span><span>TypeORM</span><span>Drizzle ORM</span>
-                        <span>Mongoose</span><span>Hibernate</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <span class="skill-icon">☁️</span>
-                    <h4>DevOps, Cloud & Deployment</h4>
-                    <p style="color:var(--text-secondary);font-size:0.9rem;">CI/CD, Containerization, Cloud</p>
-                    <div class="skill-tags">
-                        <span>Git</span><span>GitHub</span><span>GitLab</span>
-                        <span>Docker</span><span>Kubernetes</span>
-                        <span>AWS</span><span>GCP</span><span>Azure</span>
-                        <span>Vercel</span><span>Netlify</span><span>Render</span>
-                        <span>Supabase</span><span>Firebase</span>
-                        <span>GitHub Actions</span><span>Jenkins</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <span class="skill-icon">🧠</span>
-                    <h4>AI/ML & Data Science</h4>
-                    <p style="color:var(--text-secondary);font-size:0.9rem;">Machine Learning, Deep Learning</p>
-                    <div class="skill-tags">
-                        <span>Python</span><span>NumPy</span><span>Pandas</span>
-                        <span>Scikit-learn</span><span>TensorFlow</span><span>Keras</span>
-                        <span>PyTorch</span><span>OpenCV</span><span>Matplotlib</span>
-                        <span>Seaborn</span><span>Jupyter</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <span class="skill-icon">🔌</span>
-                    <h4>Embedded & Hardware</h4>
-                    <p style="color:var(--text-secondary);font-size:0.9rem;">Firmware, IoT, Networking</p>
-                    <div class="skill-tags">
-                        <span>Embedded C</span><span>RISC-V</span><span>Verilog</span>
-                        <span>TCP/IP</span><span>UART</span><span>SPI</span>
-                        <span>I2C</span><span>CAN</span><span>ZigBee</span>
-                        <span>Raspberry Pi</span><span>Bluetooth</span>
-                        <span>MATLAB</span><span>CST Studio</span><span>HFSS</span>
-                    </div>
-                </div>
-            </div>
+    <section id="directions">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="kicker">02 / Areas of interest</div><h2>Three directions I’m exploring.</h2></div>
+          <p class="section-intro">These are career interests, not claims of expert-level experience.</p>
         </div>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <span class="index">TRACK_01</span><h3>Software engineering</h3>
+            <p>Frontend and backend application development, APIs, database-backed workflows, authentication and maintainable code.</p>
+            <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">SQL</span></div>
+          </article>
+          <article class="focus-card">
+            <span class="index">TRACK_02</span><h3>Cybersecurity</h3>
+            <p>Defensive security, network fundamentals, monitoring and logs, threat analysis, incident workflows and authorized labs.</p>
+            <div class="tag-row"><span class="tag">Linux</span><span class="tag">Networking</span><span class="tag">SIEM fundamentals</span><span class="tag">OSINT</span></div>
+          </article>
+          <article class="focus-card">
+            <span class="index">TRACK_03</span><h3>Cloud & digital systems</h3>
+            <p>Deployment fundamentals, DevOps learning, cloud-native tooling, and a continued connection to electronics and digital design.</p>
+            <div class="tag-row"><span class="tag">GKE learning</span><span class="tag">Git</span><span class="tag">Verilog</span><span class="tag">RTL fundamentals</span></div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-        <div class="container">
-            <h2 class="section-title">College <span class="gradient">Projects</span></h2>
-            
-            <!-- Project 1: COVID-19 Detection -->
-            <div class="exp-item">
-                <h4>🦠 COVID-19 Detection from CT Images</h4>
-                <div class="company">Capstone Project</div>
-                <div class="date">2025</div>
-                <p style="color:var(--text-secondary);margin:0.5rem 0;"><strong>Problem Statement:</strong> Develop a deep learning model to detect COVID-19 from CT scan images for rapid diagnosis.</p>
-                <ul>
-                    <li><strong>Description:</strong> Built a CNN model with 8 layers for binary classification (COVID-19 vs Normal)</li>
-                    <li><strong>Challenges:</strong> Limited dataset, class imbalance, overfitting</li>
-                    <li><strong>Solution:</strong> Used data augmentation, transfer learning with ResNet50, and dropout regularization</li>
-                    <li><strong>Results:</strong> Achieved 94% accuracy, 92% sensitivity, 95% specificity</li>
-                    <li><strong>Technologies:</strong> Python, TensorFlow, Keras, OpenCV, NumPy, Pandas</li>
-                </ul>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">CNN</span>
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">Transfer Learning</span>
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">94% Accuracy</span>
-                </div>
-            </div>
-
-            <!-- Project 2: Diabetes Detection -->
-            <div class="exp-item">
-                <h4>🏥 Diabetes Detection using ANN</h4>
-                <div class="company">Artificial Neural Networks</div>
-                <div class="date">2024</div>
-                <p style="color:var(--text-secondary);margin:0.5rem 0;"><strong>Problem Statement:</strong> Predict diabetes in patients using 8 medical features with Artificial Neural Networks.</p>
-                <ul>
-                    <li><strong>Description:</strong> Implemented a multi-layer perceptron with 3 hidden layers</li>
-                    <li><strong>Challenges:</strong> Feature scaling, choosing optimal architecture, preventing overfitting</li>
-                    <li><strong>Solution:</strong> Used StandardScaler, early stopping, and dropout layers</li>
-                    <li><strong>Results:</strong> Achieved 85% accuracy, 83% precision, 87% recall, ROC AUC: 0.91</li>
-                    <li><strong>Technologies:</strong> Python, TensorFlow, Keras, Scikit-learn, Pandas</li>
-                </ul>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">ANN</span>
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">85% Accuracy</span>
-                </div>
-            </div>
-
-            <!-- Project 3: Wine Classification -->
-            <div class="exp-item">
-                <h4>🍷 Wine Classification using K-Means</h4>
-                <div class="company">Machine Learning and Applications</div>
-                <div class="date">2024</div>
-                <p style="color:var(--text-secondary);margin:0.5rem 0;"><strong>Problem Statement:</strong> Classify wine varieties using unsupervised learning with K-Means clustering.</p>
-                <ul>
-                    <li><strong>Description:</strong> Applied K-Means clustering on the Wine dataset with 13 features</li>
-                    <li><strong>Challenges:</strong> Determining optimal k value, feature scaling, interpreting clusters</li>
-                    <li><strong>Solution:</strong> Used Elbow Method and Silhouette Score for optimal k=3</li>
-                    <li><strong>Results:</strong> Achieved 92% clustering accuracy with silhouette score of 0.65</li>
-                    <li><strong>Technologies:</strong> Python, Scikit-learn, Pandas, Matplotlib, Seaborn</li>
-                </ul>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">K-Means</span>
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">92% Accuracy</span>
-                </div>
-            </div>
-
-            <!-- Project 4: Antenna Design -->
-            <div class="exp-item">
-                <h4>📡 Microstrip Patch Antenna Design</h4>
-                <div class="company">Waveguides and Antennas</div>
-                <div class="date">2024</div>
-                <p style="color:var(--text-secondary);margin:0.5rem 0;"><strong>Problem Statement:</strong> Design and simulate microstrip patch antennas for 2.4GHz and 5GHz applications.</p>
-                <ul>
-                    <li><strong>Description:</strong> Designed rectangular and circular patch antennas using CST Studio</li>
-                    <li><strong>Challenges:</strong> Achieving desired return loss, bandwidth, and gain specifications</li>
-                    <li><strong>Solution:</strong> Optimized dimensions using parametric sweep and impedance matching</li>
-                    <li><strong>Results:</strong> Return Loss: -25dB, Gain: 7.2dB (rectangular), 8.5dB (circular)</li>
-                    <li><strong>Technologies:</strong> CST Studio, HFSS, MATLAB, Smith Chart</li>
-                </ul>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">CST Studio</span>
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">HFSS</span>
-                </div>
-            </div>
-
-            <!-- Project 5: Cache Simulation -->
-            <div class="exp-item">
-                <h4>💾 Cache Simulation & Optimization</h4>
-                <div class="company">Computer Architecture</div>
-                <div class="date">2023</div>
-                <p style="color:var(--text-secondary);margin:0.5rem 0;"><strong>Problem Statement:</strong> Simulate cache memory systems and optimize performance parameters.</p>
-                <ul>
-                    <li><strong>Description:</strong> Simulated L1, L2, L3 caches with different mapping policies</li>
-                    <li><strong>Challenges:</strong> Implementing LRU replacement, measuring hit/miss rates accurately</li>
-                    <li><strong>Solution:</strong> Designed efficient data structures and trace-driven simulation</li>
-                    <li><strong>Results:</strong> Hit Rate: 95% (L1), 85% (L2), 70% (L3), optimal cache size identified</li>
-                    <li><strong>Technologies:</strong> C++, Python, Performance Analysis Tools</li>
-                </ul>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">C++</span>
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">Cache Simulation</span>
-                </div>
-            </div>
-
-            <!-- Project 6: Matrix Multiplication -->
-            <div class="exp-item">
-                <h4>🧮 Matrix Multiplication using Systolic Arrays</h4>
-                <div class="company">RISC V Architecture</div>
-                <div class="date">2023</div>
-                <p style="color:var(--text-secondary);margin:0.5rem 0;"><strong>Problem Statement:</strong> Implement efficient matrix multiplication using systolic array architecture.</p>
-                <ul>
-                    <li><strong>Description:</strong> Designed 4x4 systolic array for parallel matrix multiplication</li>
-                    <li><strong>Challenges:</strong> Pipelining, dataflow synchronization, resource utilization</li>
-                    <li><strong>Solution:</strong> Implemented dataflow architecture with clocked registers</li>
-                    <li><strong>Results:</strong> Achieved 4x speedup over sequential implementation</li>
-                    <li><strong>Technologies:</strong> Verilog, RISC-V Toolchain, FPGA Design</li>
-                </ul>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">Verilog</span>
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">RISC-V</span>
-                </div>
-            </div>
-
-            <!-- Project 7: Wireless Networking -->
-            <div class="exp-item">
-                <h4>🌐 Wireless Network Design & ZigBee Smart Home</h4>
-                <div class="company">Wireless Networking Fundamentals</div>
-                <div class="date">2023</div>
-                <p style="color:var(--text-secondary);margin:0.5rem 0;"><strong>Problem Statement:</strong> Design wireless networks and implement ZigBee-based smart home lighting system.</p>
-                <ul>
-                    <li><strong>Description:</strong> Designed mesh topology networks in Cisco Packet Tracer</li>
-                    <li><strong>Challenges:</strong> Network optimization, ZigBee protocol implementation</li>
-                    <li><strong>Solution:</strong> Used ZigBee for low-power IoT communication with MQTT</li>
-                    <li><strong>Results:</strong> Implemented smart lighting with remote control and automation</li>
-                    <li><strong>Technologies:</strong> Cisco Packet Tracer, ZigBee, Arduino, MQTT</li>
-                </ul>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">ZigBee</span>
-                    <span style="background:rgba(37,99,235,0.1);color:#60A5FA;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;">IoT</span>
-                </div>
-            </div>
+    <section id="projects">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="kicker">03 / Selected work</div><h2>Projects, with context.</h2></div>
+          <p class="section-intro">A snapshot of repositories I’m actively developing or documenting. Each card states the current maturity honestly.</p>
         </div>
+        <div class="filter-row" role="group" aria-label="Filter projects">
+          <button class="filter" data-filter="all" aria-pressed="true">All projects</button>
+          <button class="filter" data-filter="software" aria-pressed="false">Software</button>
+          <button class="filter" data-filter="security" aria-pressed="false">Security</button>
+          <button class="filter" data-filter="prototype" aria-pressed="false">Prototypes</button>
+        </div>
+        <div class="projects-grid" id="projectGrid">
+          <article class="project-card" data-tags="security software">
+            <div class="project-top"><span class="project-kind">Security operations</span><span class="status">Client-side simulation</span></div>
+            <h3>AegisOps</h3>
+            <p>A defensive-first security operations interface exploring alert review, audit filtering and export, analytics, incident lifecycle, identity, endpoint/network, vulnerability and assurance workflows.</p>
+            <p class="note">Important: the current build is a client-side simulation. It does not monitor or protect live assets; UI actions use temporary demo state.</p>
+            <div class="tag-row"><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Better Auth</span></div>
+            <div class="project-bottom"><a href="https://github.com/DARSHAN13302/AegisOps" target="_blank" rel="noreferrer">Source repository ↗</a><span>Prototype</span></div>
+          </article>
+
+          <article class="project-card" data-tags="software security">
+            <div class="project-top"><span class="project-kind">Secure society platform</span><span class="status">Early development</span></div>
+            <h3>SocietyDesk</h3>
+            <p>A secure, AI-assisted management platform case study for apartment communities. The current v0.1.x work includes invite-code registration, committee approval, role checks, tenant isolation, audit logs, security headers, rate limiting and structured logging.</p>
+            <p class="note">Complaints, notices, dues, the web app and AI assistant are roadmap items. The repository advises against storing real resident data at this stage.</p>
+            <div class="tag-row"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">CI</span></div>
+            <div class="project-bottom"><a href="https://github.com/DARSHAN13302/societydesk" target="_blank" rel="noreferrer">Source repository ↗</a><span>v0.1.x</span></div>
+          </article>
+
+          <article class="project-card" data-tags="software prototype">
+            <div class="project-top"><span class="project-kind">Campus mobility</span><span class="status">Frontend prototype</span></div>
+            <h3>Spoke · Bicycle Parking</h3>
+            <p>A mobile-first student experience for exploring sample campus bicycle-parking locations and walking through a reservation journey, with search, filters, details and a simulated confirmation ticket.</p>
+            <p class="note">The map and availability are sample data. Reservations are simulated in browser memory; no live map, backend, database or real booking service is connected.</p>
+            <div class="tag-row"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span></div>
+            <div class="project-bottom"><a href="https://github.com/DARSHAN13302/Smart-Campus-Bicycle-Parking-Reservation-App" target="_blank" rel="noreferrer">Source repository ↗</a><span>Prototype</span></div>
+          </article>
+
+          <article class="project-card" data-tags="software">
+            <div class="project-top"><span class="project-kind">Full-stack internship</span><span class="status">Internship tasks</span></div>
+            <h3>Cognifyz Development Work</h3>
+            <p>Repository of work completed during a virtual full-stack development internship. The internship included eight assigned tasks, with code submissions maintained on GitHub.</p>
+            <p class="note">See the repository for the submitted task implementations and exact project scope.</p>
+            <div class="tag-row"><span class="tag">Web development</span><span class="tag">Git</span><span class="tag">GitHub</span></div>
+            <div class="project-bottom"><a href="https://github.com/DARSHAN13302/fullstack-cognitive-Cognifyz" target="_blank" rel="noreferrer">Source repository ↗</a><span>Completed</span></div>
+          </article>
+        </div>
+        <div class="hero-actions"><a class="button secondary" href="https://github.com/DARSHAN13302?tab=repositories" target="_blank" rel="noreferrer">Browse all repositories ↗</a></div>
+      </div>
     </section>
 
-    <!-- Certificates Section -->
-    <section id="certificates" class="section" style="background:linear-gradient(180deg, #1E293B 0%, #0F172A 100%);">
-        <div class="container">
-            <h2 class="section-title">Certificates & <span class="gradient">Achievements</span></h2>
-            <div class="cert-grid">
-                <div class="cert-card">
-                    <span class="cert-icon">🦠</span>
-                    <h4>COVID-19 Vaccination Certificate</h4>
-                    <div class="issuer">Government of India</div>
-                    <div class="date">Double Dose Completed</div>
-                </div>
-                <div class="cert-card">
-                    <span class="cert-icon">🐍</span>
-                    <h4>Python Fundamentals for Beginners</h4>
-                    <div class="issuer">Great Learning</div>
-                    <div class="date">Certificate of Completion</div>
-                </div>
-                <div class="cert-card">
-                    <span class="cert-icon">🤖</span>
-                    <h4>BE10X AI Tools Workshop</h4>
-                    <div class="issuer">BE10X</div>
-                    <div class="date">2024</div>
-                </div>
-                <div class="cert-card">
-                    <span class="cert-icon">📊</span>
-                    <h4>National Employability Test</h4>
-                    <div class="issuer">Wheebox</div>
-                    <div class="date">2024</div>
-                </div>
-                <div class="cert-card">
-                    <span class="cert-icon">📈</span>
-                    <h4>Stock Market using AI Workshop</h4>
-                    <div class="issuer">Springpad</div>
-                    <div class="date">2024</div>
-                </div>
-                <div class="cert-card">
-                    <span class="cert-icon">💰</span>
-                    <h4>National Financial Literacy Quiz</h4>
-                    <div class="issuer">NISM</div>
-                    <div class="date">2026</div>
-                </div>
-                <div class="cert-card">
-                    <span class="cert-icon">🔐</span>
-                    <h4>Cryptography using ANN Project</h4>
-                    <div class="issuer">PES University</div>
-                    <div class="date">2025</div>
-                </div>
-                <div class="cert-card">
-                    <span class="cert-icon">🧠</span>
-                    <h4>NISM Participation Certificate</h4>
-                    <div class="issuer">NISM</div>
-                    <div class="date">2026</div>
-                </div>
-            </div>
+    <section id="experience">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="kicker">04 / Experience & education</div><h2>Learning through work.</h2></div>
+          <p class="section-intro">Experience entries are limited to roles and dates shared in my career records.</p>
         </div>
+        <div class="timeline">
+          <article class="timeline-card">
+            <div class="timeline-date">NOV 2026 — PRESENT</div>
+            <div><h3>Cybersecurity Intern</h3><div class="org">Unified Mentor</div><p>Current learning and internship exposure includes Linux, Python, SQL, SIEM fundamentals, IDS, security monitoring and log analysis, network security, threat detection, incident response and OSINT.</p></div>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-date">OCT — NOV 2026</div>
+            <div><h3>Full-Stack Development Intern · Virtual</h3><div class="org">Cognifyz Technologies</div><p>Completed a virtual internship from 15 October to 15 November 2026, delivering eight assigned tasks and publishing development work to GitHub.</p></div>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-date">JUL 2026 — PRESENT</div>
+            <div><h3>Freelance AI Trainer</h3><div class="org">Handshake AI</div><p>Contribute to AI training tasks that require careful evaluation, reasoning and adherence to task-specific guidelines.</p></div>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-date">COMPLETED · DEC 2026</div>
+            <div><h3>SAP FICO Intern</h3><div class="org">YuvaIntern · Certificate of Experience</div><p>Completed an internship in the SAP FICO role. Certificate issued 3 December 2026; certificate number YI/2026/225910/483465.</p></div>
+          </article>
+        </div>
+        <div class="education">
+          <article class="timeline-card"><div><h3>B.Tech · Electronics and Communication Engineering</h3><div class="org">PES University · Bengaluru</div><p>December 2020 – July 2026 · CGPA 6.00 / 10.00</p></div></article>
+          <article class="timeline-card"><div><h3>Pre-University · PCMB</h3><div class="org">Hassan MDR Science PU College</div><p>2020 · 88.50%</p></div></article>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="container" style="text-align:center;">
-            <h2 class="section-title">Let's <span class="gradient">Connect</span></h2>
-            <p style="color:var(--text-secondary);max-width:600px;margin:0 auto 1.5rem;">Open to opportunities in Full Stack Development, AI/ML, and Embedded Systems.</p>
-            
-            <div class="social-links">
-                <a href="mailto:darshan.ss@email.com" class="social-link">📧 Email</a>
-                <a href="https://github.com/DARSHAN13302" class="social-link">🐙 GitHub</a>
-                <a href="https://linkedin.com/in/darshan-ss" class="social-link">🔗 LinkedIn</a>
-                <a href="https://twitter.com/darshan_ss" class="social-link">🐦 Twitter</a>
-                <a href="https://instagram.com/darshan_ss" class="social-link">📷 Instagram</a>
-                <a href="https://facebook.com/darshan.ss" class="social-link">📘 Facebook</a>
-                <a href="#" class="social-link">📄 Download CV</a>
-            </div>
-
-            <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1rem;">
-                <a href="mailto:darshan.ss@email.com" class="btn btn-primary">📧 Email Me</a>
-                <a href="https://github.com/DARSHAN13302" class="btn btn-secondary">🐙 GitHub</a>
-                <a href="https://linkedin.com/in/darshan-ss" class="btn btn-secondary">🔗 LinkedIn</a>
-            </div>
+    <section id="skills">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="kicker">05 / Technical toolkit</div><h2>What I use and what I’m learning.</h2></div>
+          <p class="section-intro">Grouped by current exposure so recruiters can distinguish project use from ongoing study.</p>
         </div>
+        <div class="skill-columns">
+          <article class="skill-panel">
+            <h3>Project & internship exposure</h3>
+            <p>Tools and concepts used across repositories, coursework and internship tasks.</p>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Linux</span><span class="tag">Networking</span><span class="tag">REST APIs</span><span class="tag">Audit logging</span><span class="tag">Authentication</span></div>
+          </article>
+          <article class="skill-panel">
+            <h3>Currently strengthening</h3>
+            <p>Areas being practised for entry-level software and systems roles.</p>
+            <div class="tag-row"><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">DSA</span><span class="tag">Java</span><span class="tag">AWS fundamentals</span><span class="tag">Docker</span><span class="tag">Kubernetes / GKE</span><span class="tag">Verilog</span><span class="tag">RTL</span><span class="tag">SIEM</span><span class="tag">IDS</span><span class="tag">OSINT</span></div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer style="text-align:center;padding:2rem 0;border-top:1px solid var(--border);background:var(--bg);">
-        <div class="container">
-            <p style="color:#475569;">© 2025 Darshan S S. Built with ❤️ and ☕</p>
+    <section id="credentials">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="kicker">06 / Credentials & learning</div><h2>Courses, badges and practice.</h2></div>
+          <p class="section-intro">Credential names and certificate details are shown where available; learning-platform profiles provide additional evidence.</p>
         </div>
-    </footer>
+        <div class="credentials">
+          <article class="credential-card">
+            <div class="issuer">Google</div><h3>Google Cybersecurity Professional Certificate</h3>
+            <p>Completed October 2026. Learning included cybersecurity foundations, Linux, Python, SQL, SIEM and IDS concepts.</p>
+          </article>
+          <article class="credential-card">
+            <div class="issuer">Cisco Networking Academy</div><h3>Networking & Cybersecurity Learning</h3>
+            <p>Completed modules include Introduction to Cybersecurity, Networking Basics, Introduction to Python, Networking Protocols, Network Communication, Network Access, Network Defense, System Safeguards, Threat Analysis, Resource Specialist and Cybersecurity Administration.</p>
+          </article>
+          <article class="credential-card">
+            <div class="issuer">MongoDB · Credly</div><h3>AI and Data Platform Badges</h3>
+            <p>Badges shared include AI and Innovation: How MongoDB Enables a Resilient AI Strategy, Building AI Agents, and Building RAG Apps. Part of an 11-badge Credly collection.</p>
+          </article>
+          <article class="credential-card">
+            <div class="issuer">HCL GUVI</div><h3>DevOps on Google Kubernetes Engine (GKE)</h3>
+            <p>Credential ID: W5n07ABv792661121u.</p>
+          </article>
+          <article class="credential-card">
+            <div class="issuer">YuvaIntern</div><h3>SAP FICO · Certificate of Experience</h3>
+            <p>Internship completion certificate issued 3 December 2026. Certificate No: YI/2026/225910/483465.</p>
+          </article>
+          <article class="credential-card">
+            <div class="issuer">TryHackMe</div><h3>Hands-on cybersecurity learning</h3>
+            <p>Completed rooms and learning activities include OhSINT, Intro to LAN, HTTP in Detail, Guided Pentest: Web, MD2PDF and other beginner security labs.</p>
+          </article>
+        </div>
+        <p class="disclaimer">Some badges and course records are grouped here for readability. Individual certificate verification links can be added when the public credential URLs are available. No unprovided Credly URL or certificate number is assumed.</p>
+      </div>
+    </section>
 
-    <script>
-        const navToggle = document.getElementById('navToggle');
-        const navMenu = document.getElementById('navMenu');
-        navToggle.addEventListener('click', () => {
-            navToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
+    <section id="profiles">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="kicker">07 / Find me online</div><h2>Profiles & public learning trail.</h2></div>
+          <p class="section-intro">Code, coding practice, cybersecurity labs and professional updates.</p>
+        </div>
+        <div class="links-grid">
+          <a class="link-card" href="https://github.com/DARSHAN13302" target="_blank" rel="noreferrer"><span><strong>GitHub</strong><small>Code & repositories</small></span><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://www.linkedin.com/in/darshan-ss-dss/" target="_blank" rel="noreferrer"><span><strong>LinkedIn</strong><small>Professional profile</small></span><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://www.hackerrank.com/profile/pes1ug20ec352" target="_blank" rel="noreferrer"><span><strong>HackerRank</strong><small>Coding practice</small></span><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://leetcode.com/u/darshan13302/" target="_blank" rel="noreferrer"><span><strong>LeetCode</strong><small>Problem solving</small></span><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://www.geeksforgeeks.org/profile/pes1ug20ec352" target="_blank" rel="noreferrer"><span><strong>GeeksforGeeks</strong><small>DSA & computer science</small></span><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://www.freecodecamp.org/soshida" target="_blank" rel="noreferrer"><span><strong>freeCodeCamp</strong><small>Web development learning</small></span><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://tryhackme.com/p/pes1ug20ec352" target="_blank" rel="noreferrer"><span><strong>TryHackMe</strong><small>Cybersecurity labs</small></span><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://bsky.app/profile/dss20ec352.bsky.social" target="_blank" rel="noreferrer"><span><strong>Bluesky</strong><small>Social updates</small></span><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://x.com/DarshanPes13302" target="_blank" rel="noreferrer"><span><strong>X</strong><small>Social updates</small></span><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://discord.com/users/1527262963289948242" target="_blank" rel="noreferrer"><span><strong>Discord</strong><small>Community profile</small></span><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="mailto:darshan13302@gmail.com"><span><strong>Email</strong><small>darshan13302@gmail.com</small></span><span class="link-arrow">↗</span></a>
+          <div class="link-card" aria-label="Credly badges"><span><strong>Credly</strong><small>11 digital badges · profile URL pending</small></span><span class="link-arrow">•</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="shell">
+        <div class="contact-box">
+          <div><div class="kicker">08 / Contact</div><h2>Let’s build something useful.</h2><p>Open to entry-level opportunities, internships, technical collaboration and feedback on projects.</p></div>
+          <a class="button primary" href="mailto:darshan13302@gmail.com">Email Darshan ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <div class="foot"><span>© <span id="year"></span> DARSHAN S S · SOSHIDA</span><span>Built with HTML, CSS & JavaScript · Hosted on GitHub Pages</span></div>
+      <p class="disclaimer">Portfolio notes: AegisOps is a client-side simulation, SocietyDesk is early development, and Spoke is a front-end prototype. Please refer to each repository for current scope, setup instructions and limitations. This site does not claim that these prototypes are production services.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    menuButton.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.querySelectorAll(".filter").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const filter = button.dataset.filter;
+        document.querySelectorAll(".filter").forEach(function (item) {
+          item.setAttribute("aria-pressed", String(item === button));
         });
-
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) navbar.classList.add('scrolled');
-            else navbar.classList.remove('scrolled');
+        document.querySelectorAll(".project-card").forEach(function (card) {
+          const tags = card.dataset.tags.split(" ");
+          card.hidden = filter !== "all" && !tags.includes(filter);
         });
-
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                navToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
-    </script>
+      });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
