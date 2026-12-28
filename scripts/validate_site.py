@@ -4,10 +4,12 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
+import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / "index.html", ROOT / "resume.html"]
+PAGES = sorted(ROOT.glob("*.html"))
+BASE_URL = "https://darshan13302-portfolio.vercel.app/"
 
 
 class AuditParser(HTMLParser):
@@ -67,6 +69,8 @@ def main():
 
         if not parser.has_viewport:
             ok = fail(f"{page.name}: missing viewport meta") and ok
+        if not parser.has_title:
+            ok = fail(f"{page.name}: missing title element") and ok
         if not parser.duplicates:
             print(f"PASS: {page.name}: no duplicate IDs")
         else:
@@ -114,6 +118,47 @@ def main():
     for required in (js_file, css_file, icon_file):
         if not required.exists():
             ok = fail(f"missing required asset: {required.relative_to(ROOT)}") and ok
+
+    # Verify the Vercel response-header policy is present and parseable.
+    config_path = ROOT / "vercel.json"
+    if not config_path.exists():
+        ok = fail("missing vercel.json security headers configuration") and ok
+    else:
+        try:
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            header_pairs = {
+                (header.get("key", "").lower(), header.get("value", ""))
+                for rule in config.get("headers", [])
+                for header in rule.get("headers", [])
+            }
+            required_headers = {
+                ("content-security-policy", "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; upgrade-insecure-requests"),
+                ("x-content-type-options", "nosniff"),
+                ("x-frame-options", "DENY"),
+                ("referrer-policy", "strict-origin-when-cross-origin"),
+                ("permissions-policy", "camera=(), microphone=(), geolocation=()"),
+                ("strict-transport-security", "max-age=31536000"),
+            }
+            missing_headers = required_headers - header_pairs
+            if missing_headers:
+                ok = fail(f"missing security headers: {sorted(missing_headers)}") and ok
+            else:
+                print("PASS: Vercel security headers are configured")
+        except (json.JSONDecodeError, OSError) as error:
+            ok = fail(f"invalid vercel.json: {error}") and ok
+
+    # Keep all public HTML pages discoverable through the sitemap.
+    sitemap_path = ROOT / "sitemap.xml"
+    if sitemap_path.exists():
+        sitemap = sitemap_path.read_text(encoding="utf-8")
+        for page in PAGES:
+            expected = BASE_URL if page.name == "index.html" else BASE_URL + page.name
+            if expected not in sitemap:
+                ok = fail(f"sitemap.xml: missing {page.name}") and ok
+        if ok:
+            print("PASS: sitemap covers all public HTML pages")
+    else:
+        ok = fail("missing sitemap.xml") and ok
 
     if ok:
         print("PASS: static portfolio checks completed")

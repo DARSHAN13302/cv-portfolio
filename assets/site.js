@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
+  var printButton = document.getElementById('print-resume');
+  if (printButton) printButton.addEventListener('click', function () { window.print(); });
+
   var themeToggle = document.getElementById('theme-toggle');
   var root = document.documentElement;
 
