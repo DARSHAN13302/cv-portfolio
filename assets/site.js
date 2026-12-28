@@ -1,4 +1,40 @@
 document.addEventListener('DOMContentLoaded', function () {
+  var themeToggle = document.getElementById('theme-toggle');
+  var root = document.documentElement;
+
+  function applyTheme(theme) {
+    var isLight = theme === 'light';
+    if (isLight) root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(isLight));
+      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+      var label = themeToggle.querySelector('.theme-label');
+      var icon = themeToggle.querySelector('.theme-icon');
+      if (label) label.textContent = isLight ? 'Dark' : 'Light';
+      if (icon) icon.textContent = isLight ? '☾' : '☼';
+    }
+  }
+
+  try {
+    var savedTheme = localStorage.getItem('darshan-portfolio-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
+  } catch (error) {
+    // Theme preference storage is optional; the site remains usable without it.
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem('darshan-portfolio-theme', nextTheme);
+      } catch (error) {
+        // Theme still changes for the current page when storage is unavailable.
+      }
+    });
+  }
+
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('primary-nav');
 
