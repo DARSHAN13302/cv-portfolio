@@ -531,3 +531,15 @@ a.profile-card:hover { color: var(--text); transform: translateY(-3px); border-c
 @media (prefers-reduced-motion: reduce) {
   .project-card, .profile-card, .achievement-card, .panel, .focus-card, .skill-group, .approach-card { transition: none; }
 }
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
+.skill-tags span {
+  display: inline-flex; align-items: center; padding: 5px 8px;
+  border: 1px solid rgba(130,228,209,.2); border-radius: 7px;
+  background: rgba(130,228,209,.07); color: #a8e7dc;
+  font: 8px ui-monospace, monospace; letter-spacing: .03em;
+}
+.skills-disclosure { margin: 16px 0 0; color: var(--faint); font-size: 10px; line-height: 1.7; }
+:root[data-theme="light"] .skill-tags span {
+  border-color: rgba(8,127,117,.18); background: rgba(8,127,117,.07); color: #146e66;
+}
