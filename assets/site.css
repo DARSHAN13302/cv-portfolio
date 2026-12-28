@@ -527,7 +527,7 @@ a.profile-card:hover { color: var(--text); transform: none; border-color: rgba(2
 .resume-topbar { padding: 18px 0; }
 .resume-topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
 .resume-actions { display: flex; gap: 9px; }
-.resume-sheet { width: min(900px, calc(100% - 36px)); margin: 38px auto 70px; padding: 48px 55px; border: 1px solid var(--line); }
+.resume-sheet { box-sizing: border-box; width: min(900px, calc(100% - 36px)); margin: 38px auto 70px; padding: 48px 55px; border: 1px solid var(--line); }
 .resume-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 22px; border-bottom: 2px solid var(--blue); }
 .resume-contact { display: flex; flex-direction: column; gap: 7px; text-align: right; }
 .resume-section { margin-top: 22px; break-inside: avoid; }
