@@ -79,8 +79,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
       if (status) {
         status.textContent = category === 'all'
-          ? 'Showing all projects.'
-          : 'Showing ' + visible + ' projects in ' + category + '.';
+          ? 'Showing all featured projects.'
+          : 'Showing ' + visible + ' featured projects in ' + category + '.';
       }
     });
   });
