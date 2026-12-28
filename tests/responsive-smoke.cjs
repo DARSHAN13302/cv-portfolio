@@ -57,6 +57,7 @@ async function main() {
           visualWidth: window.visualViewport ? window.visualViewport.width : window.innerWidth,
           clientWidth: document.documentElement.clientWidth,
           scrollWidth: document.documentElement.scrollWidth,
+          crossOriginIsolated: window.crossOriginIsolated,
           title: document.title,
           h1Count: document.querySelectorAll('h1').length,
           mainCount: document.querySelectorAll('main').length
@@ -70,6 +71,7 @@ async function main() {
           dimensions.scrollWidth <= dimensions.visualWidth + 1,
           `Horizontal overflow on ${route} at ${viewport.name}: visualWidth=${dimensions.visualWidth}, innerWidth=${dimensions.innerWidth}, clientWidth=${dimensions.clientWidth}, scrollWidth=${dimensions.scrollWidth}`
         );
+        assert.equal(dimensions.crossOriginIsolated, true, `Cross-origin isolation is not active on ${route} at ${viewport.name}`);
         assert.ok(dimensions.title.length > 0, `Missing title on ${route}`);
         assert.equal(dimensions.h1Count, 1, `Expected one h1 on ${route}`);
         assert.equal(dimensions.mainCount, 1, `Expected one main on ${route}`);
@@ -133,6 +135,11 @@ async function main() {
       assert.equal(headers['referrer-policy'], 'strict-origin-when-cross-origin');
       assert.equal(headers['permissions-policy'], 'camera=\(\), microphone=\(\), geolocation=\(\)/');
       assert.equal(headers['strict-transport-security'], 'max-age=31536000');
+      assert.equal(headers['access-control-allow-origin'], 'https://darshan13302-portfolio.vercel.app');
+      assert.notEqual(headers['access-control-allow-origin'], '*');
+      assert.equal(headers['cross-origin-opener-policy'], 'same-origin');
+      assert.equal(headers['cross-origin-embedder-policy'], 'require-corp');
+      assert.equal(headers['cross-origin-resource-policy'], 'same-origin');
     }
 
     console.log(JSON.stringify({
