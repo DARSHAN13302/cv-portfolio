@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://darshan13302.github.io/cv-portfolio/sitemap.xml
+Sitemap: https://darshan13302-portfolio.vercel.app/sitemap.xml
