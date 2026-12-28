@@ -1,7 +1,8 @@
 # Darshan S S — Engineering Portfolio
 
-**Live site:** https://darshan13302.github.io/cv-portfolio/  
-**Printable résumé:** https://darshan13302.github.io/cv-portfolio/resume.html  
+**Primary live site:** https://darshan13302-portfolio.vercel.app/  
+**GitHub Pages mirror:** https://darshan13302.github.io/cv-portfolio/  
+**Printable résumé:** https://darshan13302-portfolio.vercel.app/resume.html  
 **Source:** https://github.com/DARSHAN13302/cv-portfolio
 
 A responsive, accessible personal portfolio for Darshan S S, focused on cybersecurity, information security, systems engineering, DevSecOps and software development.
@@ -43,15 +44,12 @@ node --check assets/site.js
 
 GitHub Actions runs these checks for pushes to `main` and pull requests targeting `main`.
 
-## Deployment
+## Deployment and domains
 
-The repository already documents a GitHub Pages project site. When the Pages publishing source is configured for the `main` branch and root folder, a push to `main` publishes the updated static files automatically.
-
-The free GitHub Pages address is:
-
-`https://darshan13302.github.io/cv-portfolio/`
-
-A custom domain such as `www.darshan.me` requires domain registration and renewal. A no-cost branded hosting address is available through the GitHub Pages `github.io` subdomain. A separate free `vercel.app` address can be connected if the Vercel Git integration is enabled.
+- **Vercel:** Git-connected deployment from the `main` branch. Pushes to `main` trigger automatic production deployment and preview URLs are provided for pull requests.
+- **GitHub Pages:** the existing Pages project remains available as a mirror at `https://darshan13302.github.io/cv-portfolio/`.
+- **Free branded hostnames:** `*.vercel.app` and `*.github.io` are provided by the hosting platforms.
+- A custom domain such as `www.darshan.me` requires separate registration and renewal; it is not included in the free hosting subdomain.
 
 ## Maintainer
 
