@@ -54,6 +54,7 @@ async function main() {
 
         const dimensions = await page.evaluate(() => ({
           innerWidth: window.innerWidth,
+          visualWidth: window.visualViewport ? window.visualViewport.width : window.innerWidth,
           clientWidth: document.documentElement.clientWidth,
           scrollWidth: document.documentElement.scrollWidth,
           title: document.title,
@@ -61,10 +62,13 @@ async function main() {
           mainCount: document.querySelectorAll('main').length
         }));
 
-        assert.equal(dimensions.innerWidth, viewport.width, `Unexpected viewport width at ${viewport.name}`);
         assert.ok(
-          dimensions.scrollWidth <= dimensions.clientWidth + 1,
-          `Horizontal overflow on ${route} at ${viewport.name}: scrollWidth=${dimensions.scrollWidth}, clientWidth=${dimensions.clientWidth}`
+          Math.abs(dimensions.visualWidth - viewport.width) <= 1,
+          `Unexpected visual viewport width on ${route} at ${viewport.name}: expected=${viewport.width}, visualWidth=${dimensions.visualWidth}, innerWidth=${dimensions.innerWidth}, clientWidth=${dimensions.clientWidth}, scrollWidth=${dimensions.scrollWidth}`
+        );
+        assert.ok(
+          dimensions.scrollWidth <= dimensions.visualWidth + 1,
+          `Horizontal overflow on ${route} at ${viewport.name}: visualWidth=${dimensions.visualWidth}, innerWidth=${dimensions.innerWidth}, clientWidth=${dimensions.clientWidth}, scrollWidth=${dimensions.scrollWidth}`
         );
         assert.ok(dimensions.title.length > 0, `Missing title on ${route}`);
         assert.equal(dimensions.h1Count, 1, `Expected one h1 on ${route}`);
@@ -90,7 +94,9 @@ async function main() {
 
         summary.push({
           viewport: viewport.name,
-          width: dimensions.innerWidth,
+          width: dimensions.visualWidth,
+          innerWidth: dimensions.innerWidth,
+          clientWidth: dimensions.clientWidth,
           route,
           scrollWidth: dimensions.scrollWidth,
           title: dimensions.title
@@ -105,10 +111,11 @@ async function main() {
         assert.equal(await page.locator('html').getAttribute('data-theme'), 'light', 'Theme preference did not persist to another page');
         const metrics = await page.evaluate(() => ({
           innerWidth: window.innerWidth,
+          visualWidth: window.visualViewport ? window.visualViewport.width : window.innerWidth,
           clientWidth: document.documentElement.clientWidth,
           scrollWidth: document.documentElement.scrollWidth
         }));
-        assert.ok(metrics.scrollWidth <= metrics.clientWidth + 1, 'Overflow on documents page after theme switch');
+        assert.ok(metrics.scrollWidth <= metrics.visualWidth + 1, `Overflow on documents page after theme switch: ${JSON.stringify(metrics)}`);
       }
 
       assert.deepEqual(pageErrors, [], `Uncaught page errors at ${viewport.name}: ${pageErrors.join('; ')}`);
