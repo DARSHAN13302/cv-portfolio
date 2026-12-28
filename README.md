@@ -1,33 +1,57 @@
-# Darshan S S — Personal Portfolio
+# Darshan S S — Engineering Portfolio
 
 **Live site:** https://darshan13302.github.io/cv-portfolio/  
+**Printable résumé:** https://darshan13302.github.io/cv-portfolio/resume.html  
 **Source:** https://github.com/DARSHAN13302/cv-portfolio
 
-A responsive, accessible personal portfolio for Darshan S S (also uses the online handle **Soshida**). It presents software engineering, cybersecurity, cloud/DevOps and digital-systems interests, selected projects, internship experience, education, learning credentials and public technical profiles.
+A responsive, accessible personal portfolio for Darshan S S, focused on cybersecurity, information security, systems engineering, DevSecOps and software development.
 
-## Built with
+## Highlights
 
-- Semantic HTML
-- CSS (responsive layout, accessible contrast, reduced-motion support)
-- Vanilla JavaScript (mobile navigation and project filters)
-- GitHub Pages for static hosting
+- Responsive, accessible static website with semantic HTML, CSS and vanilla JavaScript.
+- Project cards with category filters and explicit maturity labels.
+- Dedicated printable résumé page (use **Print / Save as PDF**).
+- Search and social metadata, canonical URL and Person structured data.
+- No runtime framework, database, paid theme, analytics SDK or external JavaScript dependency.
 
-No paid framework, database, backend service or commercial template is required.
+## Featured work
 
-## Featured projects
+- **Linux Privilege Auditor:** read-only Linux audit toolkit in development. Source is private during active development.
+- **EndpointGuard:** Windows service/process monitoring project in development.
+- **AegisOps:** AI-agent/removable-media security concept; current portfolio demo includes simulated client-side behaviour and does not protect live assets.
+- **SocietyDesk:** early-development platform case study; not for real resident data at this stage.
+- **Spoke:** front-end reservation prototype using sample data.
 
-- **AegisOps:** defensive-first security operations interface. The current version is a client-side simulation and does not monitor or protect live assets.
-- **SocietyDesk:** secure society-management platform case study in early development (v0.1.x). Review its README for implemented controls and roadmap; do not store real resident data at this stage.
-- **Spoke:** mobile-first bicycle-parking reservation front-end prototype. Availability, map and reservation interactions use sample/simulated data.
-- **Cognifyz development work:** repository of tasks completed during a virtual full-stack development internship.
+Project status and limitations are intentionally stated. Technology exposure is not presented as expert-level proficiency, and the portfolio does not invent project metrics, testimonials or client outcomes.
 
-Project maturity and limitations are intentionally stated on the site. Consult each linked repository for the latest implementation details.
+## Local preview
 
-## Publish / update
+Open `index.html` directly in a browser, or use a local static server:
 
-This is a static site. GitHub Pages can publish it directly from the repository's `main` branch and root folder. Changes committed to the publishing source are published automatically when Pages is configured for this repository.
+```bash
+python -m http.server 8000
+```
 
-Live URL: https://darshan13302.github.io/cv-portfolio/
+Then visit `http://localhost:8000`.
+
+## Quality checks
+
+```bash
+python3 scripts/validate_site.py
+node --check assets/site.js
+```
+
+GitHub Actions runs these checks for pushes to `main` and pull requests targeting `main`.
+
+## Deployment
+
+The repository already documents a GitHub Pages project site. When the Pages publishing source is configured for the `main` branch and root folder, a push to `main` publishes the updated static files automatically.
+
+The free GitHub Pages address is:
+
+`https://darshan13302.github.io/cv-portfolio/`
+
+A custom domain such as `www.darshan.me` requires domain registration and renewal. A no-cost branded hosting address is available through the GitHub Pages `github.io` subdomain. A separate free `vercel.app` address can be connected if the Vercel Git integration is enabled.
 
 ## Maintainer
 
@@ -35,7 +59,3 @@ Darshan S S
 Email: darshan13302@gmail.com  
 GitHub: https://github.com/DARSHAN13302  
 LinkedIn: https://www.linkedin.com/in/darshan-ss-dss/
-
-## Accuracy note
-
-The portfolio distinguishes between project experience, learning exposure, prototypes, simulations and roadmap items. Do not interpret a listed technology or interest as expert-level proficiency. Certificate verification links can be added when the corresponding public credential URLs are available.
