@@ -133,7 +133,7 @@ async function main() {
       assert.equal(headers['x-content-type-options'], 'nosniff');
       assert.equal(headers['x-frame-options'], 'DENY');
       assert.equal(headers['referrer-policy'], 'strict-origin-when-cross-origin');
-      assert.equal(headers['permissions-policy'], 'camera=\(\), microphone=\(\), geolocation=\(\)/');
+      assert.equal(headers['permissions-policy'], 'camera=(), microphone=(), geolocation=()');
       assert.equal(headers['strict-transport-security'], 'max-age=31536000');
       assert.equal(headers['access-control-allow-origin'], 'https://darshan13302-portfolio.vercel.app');
       assert.notEqual(headers['access-control-allow-origin'], '*');
