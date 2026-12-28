@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#0b1422"/>
+  <path d="M10 12h44v40H10z" fill="none" stroke="#82b8ff" stroke-width="2"/>
+  <text x="32" y="39" fill="#f3f6fb" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">DS</text>
+</svg>
