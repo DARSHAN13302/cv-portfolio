@@ -3,544 +3,425 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07131d">
-  <meta name="description" content="Darshan S S — Electronics and Communication Engineering graduate exploring full-stack software development, cybersecurity, cloud, DevOps and digital systems. Explore projects, experience and learning profiles.">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Darshan S S — cybersecurity-focused engineer exploring secure systems, endpoint visibility, DevSecOps and practical software engineering.">
+  <meta name="author" content="Darshan S S">
+  <meta name="robots" content="index,follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://darshan13302.github.io/cv-portfolio/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Darshan S S | Software • Security • Systems">
-  <meta property="og:description" content="Projects, technical learning and professional profiles of Darshan S S.">
+  <meta property="og:title" content="Darshan S S | Cybersecurity · Systems · Engineering">
+  <meta property="og:description" content="A project-led engineering portfolio covering defensive security, endpoint visibility, systems and software.">
   <meta property="og:url" content="https://darshan13302.github.io/cv-portfolio/">
   <meta name="twitter:card" content="summary">
-  <title>Darshan S S | Software • Security • Systems</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07131d;
-      --panel: #0c1b27;
-      --panel-2: #102332;
-      --text: #eef5f6;
-      --muted: #9bb0b7;
-      --faint: #6f858e;
-      --line: rgba(191, 224, 226, .13);
-      --accent: #73e0c1;
-      --accent-2: #77b9f7;
-      --warm: #f0c58c;
-      --max: 1120px;
-      --radius: 20px;
-      --shadow: 0 24px 70px rgba(0,0,0,.25);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0; background:
-        radial-gradient(900px 600px at 90% -10%, rgba(61, 139, 153, .14), transparent 60%),
-        radial-gradient(800px 500px at -15% 22%, rgba(65, 119, 164, .12), transparent 62%),
-        var(--bg);
-      color: var(--text); font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
-      line-height: 1.65; -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:hover { color: var(--accent); }
-    button { font: inherit; }
-    .skip { position: absolute; top: -60px; left: 16px; z-index: 99; padding: 10px 14px; background: var(--accent); color: #07131d; border-radius: 8px; }
-    .skip:focus { top: 12px; }
-    .shell { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
-      background: rgba(7,19,29,.83); border-bottom: 1px solid var(--line);
-    }
-    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; }
-    .brand-mark {
-      width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px;
-      background: linear-gradient(140deg, rgba(115,224,193,.22), rgba(119,185,247,.18));
-      border: 1px solid rgba(115,224,193,.35); color: var(--accent); font-family: "DM Mono", monospace;
-      font-size: 13px;
-    }
-    .brand small { display: block; color: var(--faint); font: 10px "DM Mono", monospace; letter-spacing: .13em; margin-top: -2px; }
-    .nav-links { display: flex; align-items: center; gap: 23px; }
-    .nav-links a { color: var(--muted); font-size: 12px; font-weight: 700; }
-    .nav-links a:hover { color: var(--accent); }
-    .menu-button { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px; padding: 8px 11px; }
-    .hero { padding: 94px 0 86px; position: relative; }
-    .profile-photo { width: 92px; height: 92px; display: block; border-radius: 50%; object-fit: cover; border: 2px solid rgba(115,224,193,.65); box-shadow: 0 0 0 7px rgba(115,224,193,.07); margin: 0 0 24px; }
-    .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 54px; }
-    .eyebrow, .kicker { font: 11px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); }
-    h1 { font-size: clamp(42px, 6.3vw, 76px); letter-spacing: -.065em; line-height: 1.04; margin: 18px 0 22px; max-width: 790px; }
-    .gradient { background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { color: #b8c9cd; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.85; max-width: 700px; margin: 0; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      border-radius: 999px; padding: 12px 18px; font-size: 12px; font-weight: 800;
-      border: 1px solid var(--line); transition: transform .2s ease, border-color .2s ease, background .2s ease;
-    }
-    .button:hover { transform: translateY(-2px); }
-    .button.primary { color: #052019; background: var(--accent); border-color: var(--accent); }
-    .button.secondary { color: var(--text); background: rgba(255,255,255,.025); }
-    .button.secondary:hover { border-color: rgba(115,224,193,.55); }
-    .side-card {
-      padding: 24px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: linear-gradient(155deg, rgba(16,35,50,.94), rgba(9,25,37,.9)); box-shadow: var(--shadow);
-      position: relative; overflow: hidden;
-    }
-    .side-card:before { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; right: -72px; top: -78px; border: 1px solid rgba(115,224,193,.2); box-shadow: 0 0 0 18px rgba(115,224,193,.025), 0 0 0 38px rgba(115,224,193,.018); }
-    .terminal-top { display: flex; align-items: center; justify-content: space-between; color: var(--faint); font: 10px "DM Mono", monospace; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-    .lights { display: flex; gap: 5px; }
-    .lights i { width: 7px; height: 7px; border-radius: 50%; display: block; background: #54717b; }
-    .terminal-code { font: 12px/2 "DM Mono", monospace; color: var(--muted); margin-top: 16px; }
-    .terminal-code b { color: var(--accent); font-weight: 500; }
-    .terminal-code strong { color: var(--accent-2); font-weight: 500; }
-    .focus-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
-    .focus-list li { display: flex; align-items: center; gap: 11px; color: #c5d4d7; font-size: 12px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgba(115,224,193,.6); flex: 0 0 auto; }
-    .meta-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
-    .pill { display: inline-flex; border: 1px solid var(--line); border-radius: 100px; padding: 6px 10px; color: var(--muted); font: 10px "DM Mono", monospace; }
-    section { padding: 72px 0; border-top: 1px solid var(--line); }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
-    h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -.05em; margin: 8px 0 0; }
-    .section-intro { max-width: 470px; color: var(--muted); font-size: 13px; margin: 0; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .text-card, .focus-card, .project-card, .timeline-card, .credential-card, .link-card {
-      border: 1px solid var(--line); background: rgba(12,27,39,.76); border-radius: var(--radius);
-    }
-    .text-card { padding: 25px; color: #b8c8cc; font-size: 13px; }
-    .text-card p { margin: 0 0 13px; }
-    .text-card p:last-child { margin-bottom: 0; }
-    .fact-list { display: grid; gap: 0; }
-    .fact { display: flex; justify-content: space-between; gap: 15px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
-    .fact:first-child { padding-top: 0; }
-    .fact:last-child { border: 0; padding-bottom: 0; }
-    .fact span { color: var(--faint); }
-    .fact strong { color: #dce8e9; text-align: right; font-weight: 700; }
-    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .focus-card { padding: 21px; }
-    .focus-card .index { color: var(--accent); font: 11px "DM Mono", monospace; }
-    .focus-card h3 { font-size: 17px; margin: 16px 0 8px; letter-spacing: -.03em; }
-    .focus-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.8; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
-    .tag { background: rgba(119,185,247,.08); border: 1px solid rgba(119,185,247,.13); padding: 5px 8px; border-radius: 7px; color: #a9c8dc; font: 10px "DM Mono", monospace; }
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .filter {
-      color: var(--muted); background: transparent; border: 1px solid var(--line); padding: 8px 12px;
-      border-radius: 100px; font-size: 11px; cursor: pointer;
-    }
-    .filter[aria-pressed="true"] { background: rgba(115,224,193,.12); color: var(--accent); border-color: rgba(115,224,193,.42); }
-    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .project-card { padding: 23px; display: flex; flex-direction: column; min-height: 260px; transition: transform .2s ease, border-color .2s ease; }
-    .project-image { height: 142px; margin: -23px -23px 20px; overflow: hidden; border-radius: 20px 20px 0 0; background: #102332; }
-    .project-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .project-card:hover { transform: translateY(-3px); border-color: rgba(115,224,193,.35); }
-    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .project-kind { color: var(--accent-2); font: 10px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .1em; }
-    .status { color: var(--warm); font: 9px "DM Mono", monospace; border: 1px solid rgba(240,197,140,.22); border-radius: 100px; padding: 5px 8px; white-space: nowrap; }
-    .project-card h3 { font-size: 22px; letter-spacing: -.04em; margin: 18px 0 9px; }
-    .project-card p { color: var(--muted); font-size: 12px; line-height: 1.85; margin: 0; }
-    .project-card .note { color: #8fa4aa; font-size: 11px; margin-top: 10px; }
-    .project-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 20px; }
-    .project-bottom a { color: var(--accent); font-size: 11px; font-weight: 800; }
-    .project-bottom span { color: var(--faint); font: 10px "DM Mono", monospace; }
-    .timeline { display: grid; gap: 12px; }
-    .timeline-card { padding: 20px 22px; display: grid; grid-template-columns: 170px 1fr; gap: 22px; }
-    .timeline-date { color: var(--accent); font: 11px "DM Mono", monospace; padding-top: 3px; }
-    .timeline-card h3 { margin: 0 0 4px; font-size: 15px; }
-    .timeline-card .org { color: var(--accent-2); font-size: 11px; font-weight: 700; }
-    .timeline-card p { color: var(--muted); font-size: 12px; margin: 8px 0 0; line-height: 1.8; }
-    .education { display: grid; grid-template-columns: 1.2fr .8fr; gap: 14px; margin-top: 15px; }
-    .education .timeline-card { grid-template-columns: 1fr; gap: 5px; }
-    .skill-columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .skill-panel { border: 1px solid var(--line); background: rgba(12,27,39,.76); border-radius: var(--radius); padding: 22px; }
-    .skill-panel h3 { font-size: 15px; margin: 0 0 7px; }
-    .skill-panel p { color: var(--muted); font-size: 11px; margin: 0 0 15px; }
-    .skill-panel .tag-row { margin-top: 0; }
-    .credentials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .credential-card { padding: 19px; }
-    .credential-card .issuer { color: var(--accent); font: 10px "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
-    .credential-card h3 { font-size: 14px; line-height: 1.4; margin: 9px 0 7px; }
-    .credential-card p { color: var(--muted); font-size: 11px; margin: 0; line-height: 1.7; }
-    details { margin-top: 10px; }
-    summary { cursor: pointer; color: var(--accent-2); font-size: 11px; font-weight: 700; }
-    details ul { color: var(--muted); font-size: 11px; padding-left: 18px; line-height: 1.9; }
-    .links-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .link-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; transition: border-color .2s ease, transform .2s ease; }
-    .link-card:hover { border-color: rgba(115,224,193,.42); transform: translateY(-2px); }
-    .link-card strong { display: block; font-size: 12px; }
-    .link-card small { display: block; color: var(--faint); font: 9px "DM Mono", monospace; margin-top: 3px; }
-    .link-arrow { color: var(--accent); font-size: 15px; }
-    .contact-box { padding: clamp(24px, 5vw, 48px); border-radius: 24px; border: 1px solid rgba(115,224,193,.22); background: linear-gradient(120deg, rgba(115,224,193,.09), rgba(119,185,247,.07)); display: flex; justify-content: space-between; align-items: center; gap: 25px; }
-    .contact-box h2 { max-width: 560px; }
-    .contact-box p { color: var(--muted); font-size: 12px; margin-bottom: 0; }
-    footer { padding: 25px 0 38px; color: var(--faint); font: 10px "DM Mono", monospace; }
-    footer .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .disclaimer { color: #81979e; font-size: 10px; margin-top: 18px; max-width: 880px; }
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
-      .side-card { max-width: 550px; }
-      .links-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 680px) {
-      .shell { width: min(100% - 30px, var(--max)); }
-      .nav { min-height: 64px; }
-      .menu-button { display: inline-flex; }
-      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 18px 22px 22px; background: rgba(7,19,29,.98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
-      .nav-links.open { display: flex; }
-      .hero { padding: 66px 0 58px; }
-      section { padding: 57px 0; }
-      .section-head { display: block; }
-      .section-intro { margin-top: 14px; }
-      .about-grid, .focus-grid, .projects-grid, .skill-columns, .credentials, .education { grid-template-columns: 1fr; }
-      .timeline-card { grid-template-columns: 1fr; gap: 6px; }
-      .links-grid { grid-template-columns: repeat(2, 1fr); }
-      .contact-box { display: block; }
-      .contact-box .button { margin-top: 20px; }
-    }
-    @media (max-width: 390px) {
-      .links-grid { grid-template-columns: 1fr; }
-      h1 { font-size: 41px; }
-      .hero-actions .button { width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
+  <title>Darshan S S | Cybersecurity · Systems · Engineering</title>
+  <link rel="stylesheet" href="assets/site.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Darshan S S",
-    "email": "mailto:darshan13302@gmail.com",
     "url": "https://darshan13302.github.io/cv-portfolio/",
-    "alumniOf": {"@type":"CollegeOrUniversity","name":"PES University"},
+    "jobTitle": "Early-career Cybersecurity and Systems Engineer",
+    "email": "mailto:darshan13302@gmail.com",
     "sameAs": [
       "https://github.com/DARSHAN13302",
-      "https://www.linkedin.com/in/darshan-ss-dss/",
-      "https://www.hackerrank.com/profile/pes1ug20ec352",
-      "https://leetcode.com/u/darshan13302/",
-      "https://www.geeksforgeeks.org/profile/pes1ug20ec352",
-      "https://www.freecodecamp.org/soshida",
-      "https://tryhackme.com/p/pes1ug20ec352",
-      "https://bsky.app/profile/dss20ec352.bsky.social",
-      "https://x.com/DarshanPes13302"
-    ]
+      "https://www.linkedin.com/in/darshan-ss-dss/"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "PES University"
+    }
   }
   </script>
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="topbar">
-    <div class="shell nav">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="Darshan S S home">
-        <span class="brand-mark">DSS</span>
-        <span>Darshan S S<small>SOFTWARE · SECURITY · SYSTEMS</small></span>
+        <span class="brand-mark">DS</span>
+        <span class="brand-name">DARSHAN S S<span class="brand-sub">SECURITY / SYSTEMS / SOFTWARE</span></span>
       </a>
-      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
-        <a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#profiles">Profiles</a>
+      <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#engineering">Approach</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-contact">Contact <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="home">
-      <div class="shell hero-grid">
-        <div>
-          <img class="profile-photo" src="https://avatars.githubusercontent.com/u/88790188?v=4" alt="Profile picture of Darshan S S" width="92" height="92">
-          <div class="eyebrow">Electronics & Communication Engineering · PES University</div>
-          <h1>Building practical software.<br><span class="gradient">Learning how systems stay secure.</span></h1>
-          <p class="lead">I’m Darshan — an ECE graduate exploring full-stack development, cybersecurity, cloud and DevOps, and digital systems. I learn by building, testing, documenting limitations, and sharing what I’m working on.</p>
+    <section class="hero section-shell" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> CYBERSECURITY-FOCUSED ENGINEERING PORTFOLIO</p>
+          <h1>Build with clarity.<br><span class="headline-accent">Secure by design.</span></h1>
+          <p class="hero-lead">I’m Darshan S S — an Electronics and Communication Engineering graduate focused on defensive cybersecurity, systems engineering and reliable software.</p>
+          <p class="hero-support">I turn practical problem statements into auditable tools, clear technical evidence and maintainable engineering workflows.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
-            <a class="button secondary" href="mailto:darshan13302@gmail.com">Contact me <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#projects">Explore selected work <span aria-hidden="true">↘</span></a>
+            <a class="button button-secondary" href="resume.html">View résumé <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="meta-row">
-            <span class="pill">Bengaluru, India</span>
-            <span class="pill">Entry-level opportunities</span>
-            <span class="pill">Soshida · online handle</span>
+          <div class="hero-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Based in Bengaluru, India</span>
+            <span class="meta-separator">/</span>
+            <span>Open to early-career engineering opportunities</span>
           </div>
         </div>
-        <aside class="side-card" aria-label="Current technical focus">
-          <div class="terminal-top"><span>PROFILE / CURRENT FOCUS</span><span class="lights"><i></i><i></i><i></i></span></div>
-          <div class="terminal-code">
-            <div><b>$ whoami</b></div>
-            <div>Darshan S S</div>
-            <div><b>$ focus --now</b></div>
-            <div><strong>01</strong> Full-stack foundations</div>
-            <div><strong>02</strong> Defensive security workflows</div>
-            <div><strong>03</strong> Cloud & deployment practice</div>
-            <div><strong>04</strong> Digital design / Verilog</div>
+
+        <aside class="hero-console" aria-label="Engineering focus summary">
+          <div class="console-top">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>PROFILE.SYS</span>
+            <span class="console-live">PORTFOLIO</span>
           </div>
-          <ul class="focus-list">
-            <li><span class="dot"></span>Build and improve real project repositories</li>
-            <li><span class="dot"></span>Practice coding and security labs</li>
-            <li><span class="dot"></span>Document what works — and what does not</li>
-          </ul>
+          <div class="console-body">
+            <p class="console-comment">// Current engineering interests</p>
+            <p><span class="code-key">const</span> focus = {</p>
+            <div class="code-indent">
+              <p><span class="code-prop">security</span>: <span class="code-value">"defensive engineering"</span>,</p>
+              <p><span class="code-prop">systems</span>: <span class="code-value">"visibility & reliability"</span>,</p>
+              <p><span class="code-prop">delivery</span>: <span class="code-value">"tested, repeatable builds"</span>,</p>
+              <p><span class="code-prop">ai</span>: <span class="code-value">"safe agent workflows"</span></p>
+            </div>
+            <p>};</p>
+            <div class="console-rule"></div>
+            <div class="console-status"><span class="status-pulse"></span> Learning · Building · Validating</div>
+          </div>
+          <div class="console-bottom">
+            <span>DEFENSIVE FIRST</span><span>·</span><span>EVIDENCE LED</span><span>·</span><span>OPEN SOURCE MINDED</span>
+          </div>
         </aside>
       </div>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
     </section>
 
-    <section id="about">
-      <div class="shell">
-        <div class="section-head">
-          <div><div class="kicker">01 / About</div><h2>A systems-minded builder.</h2></div>
-          <p class="section-intro">An engineering background, practical software projects, and a growing focus on secure and reliable applications.</p>
+    <section class="intro-strip" aria-label="Core focus areas">
+      <div class="container intro-strip-inner">
+        <span>01 / SECURITY</span><span>02 / SYSTEMS</span><span>03 / SOFTWARE</span><span>04 / AUTOMATION</span>
+      </div>
+    </section>
+
+    <section class="content-section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">01 — PROFILE</p>
+          <h2>Engineering with a <span class="headline-accent">security mindset.</span></h2>
+          <p class="section-summary">A practical, project-led profile built around secure operations, system understanding and transparent engineering.</p>
         </div>
         <div class="about-grid">
-          <div class="text-card">
-            <p>I completed a Bachelor of Technology in Electronics and Communication Engineering at PES University. My interests span software engineering and the systems beneath it — application architecture, APIs, databases, security controls, networking, and digital design.</p>
-            <p>My portfolio is a work log as much as a showcase: prototypes are labeled as prototypes, planned work is labeled as planned, and project claims are kept tied to repository documentation.</p>
-            <p>I’m looking for opportunities where I can contribute, learn from experienced engineers, and keep improving my development and problem-solving fundamentals.</p>
+          <div class="about-copy panel">
+            <p class="panel-label">A LITTLE ABOUT ME</p>
+            <p>I’m a BTech Electronics and Communication Engineering graduate from PES University. My primary career direction is cybersecurity and information security, supported by hands-on learning in Linux, Windows systems, software development, cloud and DevOps.</p>
+            <p>I value defensive-by-default design: understand the system, collect only the signals needed, explain findings clearly, and make changes only when they are safe and authorized.</p>
+            <p>My portfolio separates completed work, active development and prototypes so that reviewers can assess each project honestly.</p>
           </div>
-          <div class="text-card">
-            <div class="fact"><span>Education</span><strong>B.Tech · ECE</strong></div>
-            <div class="fact"><span>University</span><strong>PES University</strong></div>
-            <div class="fact"><span>Graduation</span><strong>July 2026</strong></div>
-            <div class="fact"><span>Academic result</span><strong>CGPA 6.00 / 10.00</strong></div>
-            <div class="fact"><span>Primary location</span><strong>Bengaluru, India</strong></div>
-            <div class="fact"><span>Public code</span><strong><a href="https://github.com/DARSHAN13302" target="_blank" rel="noreferrer">github.com/DARSHAN13302 ↗</a></strong></div>
+          <div class="profile-facts panel">
+            <p class="panel-label">PROFILE SNAPSHOT</p>
+            <div class="fact-row"><span>Primary direction</span><strong>Cybersecurity / InfoSec</strong></div>
+            <div class="fact-row"><span>Engineering interests</span><strong>Systems · DevSecOps · AI</strong></div>
+            <div class="fact-row"><span>Education</span><strong>BTech, ECE</strong></div>
+            <div class="fact-row"><span>University</span><strong>PES University</strong></div>
+            <div class="fact-row"><span>Location</span><strong>Bengaluru, India</strong></div>
+            <div class="fact-row"><span>Working style</span><strong>Practical · Evidence-led</strong></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="directions">
-      <div class="shell">
-        <div class="section-head">
-          <div><div class="kicker">02 / Areas of interest</div><h2>Three directions I’m exploring.</h2></div>
-          <p class="section-intro">These are career interests, not claims of expert-level experience.</p>
+    <section class="content-section section-muted" id="projects">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">02 — SELECTED WORK</p>
+            <h2>Projects with a <span class="headline-accent">clear purpose.</span></h2>
+            <p class="section-summary">A selection of security, systems and software projects. Status labels reflect the current maturity of each build.</p>
+          </div>
+          <a class="text-link" href="https://github.com/DARSHAN13302?tab=repositories" target="_blank" rel="noopener noreferrer">Browse GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="focus-grid">
-          <article class="focus-card">
-            <span class="index">TRACK_01</span><h3>Software engineering</h3>
-            <p>Frontend and backend application development, APIs, database-backed workflows, authentication and maintainable code.</p>
-            <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">SQL</span></div>
+
+        <div class="project-filters" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">All work</button>
+          <button type="button" class="filter-button" data-filter="security" aria-pressed="false">Security</button>
+          <button type="button" class="filter-button" data-filter="systems" aria-pressed="false">Systems</button>
+          <button type="button" class="filter-button" data-filter="software" aria-pressed="false">Software</button>
+        </div>
+        <p class="sr-only" id="project-filter-status" aria-live="polite">Showing all projects.</p>
+
+        <div class="project-grid" id="project-grid">
+          <article class="project-card project-featured" data-category="security">
+            <div class="project-visual visual-linux">
+              <span class="visual-index">SEC / 001</span>
+              <div class="visual-terminal" aria-hidden="true">
+                <span class="terminal-prompt">$ audit --read-only</span>
+                <span class="terminal-line"><i></i><i></i><i></i></span>
+                <span class="terminal-line terminal-line-short"><i></i><i></i></span>
+                <span class="terminal-line"><i></i><i></i><i></i></span>
+                <span class="terminal-output">REPORT GENERATED <b>↗</b></span>
+              </div>
+              <span class="visual-code">LINUX / AUDIT</span>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><span class="project-type">DEFENSIVE SECURITY</span><span class="project-status status-progress">IN DEVELOPMENT</span></div>
+              <h3>Linux Privilege Auditor</h3>
+              <p>A read-only auditing toolkit designed to surface privilege-escalation risk indicators across Linux hosts and present them as reviewable findings.</p>
+              <div class="project-detail"><strong>Architecture</strong><span>Collectors → Normalizer → Rule checks → Evidence report</span></div>
+              <div class="project-detail"><strong>Scope</strong><span>SUID/SGID, file permissions, service and configuration review</span></div>
+              <div class="tag-list"><span>Linux</span><span>Python</span><span>Security Auditing</span><span>Reporting</span></div>
+              <span class="project-note">Code repository is private during active development.</span>
+            </div>
           </article>
-          <article class="focus-card">
-            <span class="index">TRACK_02</span><h3>Cybersecurity</h3>
-            <p>Defensive security, network fundamentals, monitoring and logs, threat analysis, incident workflows and authorized labs.</p>
-            <div class="tag-row"><span class="tag">Linux</span><span class="tag">Networking</span><span class="tag">SIEM fundamentals</span><span class="tag">OSINT</span></div>
+
+          <article class="project-card" data-category="security systems">
+            <div class="project-visual visual-endpoint">
+              <span class="visual-index">SEC / 002</span>
+              <div class="endpoint-graphic" aria-hidden="true">
+                <div class="endpoint-node endpoint-root">HOST</div>
+                <div class="endpoint-branches"><span></span><span></span><span></span></div>
+                <div class="endpoint-nodes"><i>PROC</i><i>SVCS</i><i>STARTUP</i></div>
+              </div>
+              <span class="visual-code">WINDOWS / TELEMETRY</span>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><span class="project-type">ENDPOINT VISIBILITY</span><span class="project-status status-progress">IN DEVELOPMENT</span></div>
+              <h3>EndpointGuard</h3>
+              <p>A Windows service and process monitoring agent focused on understandable endpoint visibility and investigation-ready context.</p>
+              <div class="project-detail"><strong>Architecture</strong><span>Inventory → Relationship mapping → Signal review → Reports</span></div>
+              <div class="project-detail"><strong>Scope</strong><span>Process ancestry, startup services and service-state changes</span></div>
+              <div class="tag-list"><span>Windows</span><span>Processes</span><span>Services</span><span>Monitoring</span></div>
+              <span class="project-note">Development project; live endpoint protection is not claimed.</span>
+            </div>
           </article>
-          <article class="focus-card">
-            <span class="index">TRACK_03</span><h3>Cloud & digital systems</h3>
-            <p>Deployment fundamentals, DevOps learning, cloud-native tooling, and a continued connection to electronics and digital design.</p>
-            <div class="tag-row"><span class="tag">GKE learning</span><span class="tag">Git</span><span class="tag">Verilog</span><span class="tag">RTL fundamentals</span></div>
+
+          <article class="project-card" data-category="security software">
+            <div class="project-visual visual-aegis">
+              <span class="visual-index">SEC / 003</span>
+              <div class="aegis-shield" aria-hidden="true"><span>AO</span><i></i></div>
+              <span class="visual-code">AGENT / CONTROL</span>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><span class="project-type">AI SECURITY CONCEPT</span><span class="project-status status-prototype">PROTOTYPE</span></div>
+              <h3>AegisOps</h3>
+              <p>A defensive concept exploring removable-media controls and safer containment patterns for AI-agent activity.</p>
+              <div class="project-detail"><strong>Focus</strong><span>Policy boundaries, visibility and controlled execution</span></div>
+              <div class="project-detail"><strong>Current limitation</strong><span>Portfolio demo includes simulated client-side behaviour</span></div>
+              <div class="tag-list"><span>Security</span><span>AI Agents</span><span>Policy Design</span></div>
+              <a class="project-link" href="https://github.com/DARSHAN13302/AegisOps" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="software systems">
+            <div class="project-visual visual-society">
+              <span class="visual-index">SYS / 004</span>
+              <div class="society-graphic" aria-hidden="true"><span>01</span><span>02</span><span>03</span><b>COMMUNITY<br>WORKFLOW</b></div>
+              <span class="visual-code">PLATFORM / WORKFLOW</span>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><span class="project-type">PLATFORM ENGINEERING</span><span class="project-status status-progress">EARLY DEVELOPMENT</span></div>
+              <h3>SocietyDesk</h3>
+              <p>A society-management platform case study exploring role-based workflows and maintainable application structure.</p>
+              <div class="project-detail"><strong>Focus</strong><span>Application workflows, access boundaries and data handling</span></div>
+              <div class="project-detail"><strong>Current limitation</strong><span>Not for real resident data at this stage</span></div>
+              <div class="tag-list"><span>Web Development</span><span>Access Control</span><span>Product Thinking</span></div>
+              <a class="project-link" href="https://github.com/DARSHAN13302/societydesk" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="software">
+            <div class="project-visual visual-spoke">
+              <span class="visual-index">APP / 005</span>
+              <div class="spoke-wheel" aria-hidden="true"><span></span><i></i><b></b></div>
+              <span class="visual-code">MOBILE / RESERVATIONS</span>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><span class="project-type">APPLICATION PROTOTYPE</span><span class="project-status status-prototype">PROTOTYPE</span></div>
+              <h3>Spoke</h3>
+              <p>A mobile-first bicycle-parking reservation front-end prototype built around a straightforward campus booking journey.</p>
+              <div class="project-detail"><strong>Focus</strong><span>Responsive user flow and reservation interface</span></div>
+              <div class="project-detail"><strong>Current limitation</strong><span>Availability and reservation interactions use sample data</span></div>
+              <div class="tag-list"><span>Frontend</span><span>Responsive UI</span><span>Prototyping</span></div>
+              <a class="project-link" href="https://github.com/DARSHAN13302/Smart-Campus-Bicycle-Parking-Reservation-App" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="projects">
-      <div class="shell">
-        <div class="section-head">
-          <div><div class="kicker">03 / Selected work</div><h2>Projects, with context.</h2></div>
-          <p class="section-intro">A snapshot of repositories I’m actively developing or documenting. Each card states the current maturity honestly.</p>
+    <section class="content-section" id="engineering">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">03 — ENGINEERING APPROACH</p>
+          <h2>Understand the system.<br><span class="headline-accent">Make the evidence useful.</span></h2>
+          <p class="section-summary">A repeatable way to turn a technical problem into a safe, testable and understandable solution.</p>
         </div>
-        <div class="filter-row" role="group" aria-label="Filter projects">
-          <button class="filter" data-filter="all" aria-pressed="true">All projects</button>
-          <button class="filter" data-filter="software" aria-pressed="false">Software</button>
-          <button class="filter" data-filter="security" aria-pressed="false">Security</button>
-          <button class="filter" data-filter="prototype" aria-pressed="false">Prototypes</button>
-        </div>
-        <div class="projects-grid" id="projectGrid">
-          <article class="project-card" data-tags="security software">
-            <div class="project-image"><img src="assets/aegisops-cover.svg" alt="AegisOps security operations project cover" loading="lazy"></div>
-            <div class="project-top"><span class="project-kind">Security operations</span><span class="status">Client-side simulation</span></div>
-            <h3>AegisOps</h3>
-            <p>A defensive-first security operations interface exploring alert review, audit filtering and export, analytics, incident lifecycle, identity, endpoint/network, vulnerability and assurance workflows.</p>
-            <p class="note">Important: the current build is a client-side simulation. It does not monitor or protect live assets; UI actions use temporary demo state.</p>
-            <div class="tag-row"><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Better Auth</span></div>
-            <div class="project-bottom"><a href="https://github.com/DARSHAN13302/AegisOps" target="_blank" rel="noreferrer">Source repository ↗</a><span>Prototype</span></div>
+        <div class="approach-grid">
+          <article class="approach-card">
+            <span class="approach-number">01</span>
+            <h3>Observe</h3>
+            <p>Map the system, assets, trust boundaries and expected behaviour before adding automation.</p>
+            <span class="approach-caption">DISCOVERY / INVENTORY</span>
           </article>
-
-          <article class="project-card" data-tags="software security">
-            <div class="project-image"><img src="assets/societydesk-cover.svg" alt="SocietyDesk secure community platform cover" loading="lazy"></div>
-            <div class="project-top"><span class="project-kind">Secure society platform</span><span class="status">Early development</span></div>
-            <h3>SocietyDesk</h3>
-            <p>A secure, AI-assisted management platform case study for apartment communities. The current v0.1.x work includes invite-code registration, committee approval, role checks, tenant isolation, audit logs, security headers, rate limiting and structured logging.</p>
-            <p class="note">Complaints, notices, dues, the web app and AI assistant are roadmap items. The repository advises against storing real resident data at this stage.</p>
-            <div class="tag-row"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">CI</span></div>
-            <div class="project-bottom"><a href="https://github.com/DARSHAN13302/societydesk" target="_blank" rel="noreferrer">Source repository ↗</a><span>v0.1.x</span></div>
+          <article class="approach-card">
+            <span class="approach-number">02</span>
+            <h3>Assess</h3>
+            <p>Apply explicit checks, validate assumptions and preserve enough context to explain each result.</p>
+            <span class="approach-caption">RULES / TESTS / VALIDATION</span>
           </article>
-
-          <article class="project-card" data-tags="software prototype">
-            <div class="project-image"><img src="assets/spoke-cover.svg" alt="Spoke bicycle parking prototype cover" loading="lazy"></div>
-            <div class="project-top"><span class="project-kind">Campus mobility</span><span class="status">Frontend prototype</span></div>
-            <h3>Spoke · Bicycle Parking</h3>
-            <p>A mobile-first student experience for exploring sample campus bicycle-parking locations and walking through a reservation journey, with search, filters, details and a simulated confirmation ticket.</p>
-            <p class="note">The map and availability are sample data. Reservations are simulated in browser memory; no live map, backend, database or real booking service is connected.</p>
-            <div class="tag-row"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span></div>
-            <div class="project-bottom"><a href="https://github.com/DARSHAN13302/Smart-Campus-Bicycle-Parking-Reservation-App" target="_blank" rel="noreferrer">Source repository ↗</a><span>Prototype</span></div>
-          </article>
-
-          <article class="project-card" data-tags="software">
-            <div class="project-top"><span class="project-kind">Full-stack internship</span><span class="status">Internship tasks</span></div>
-            <h3>Cognifyz Development Work</h3>
-            <p>Repository of work completed during a virtual full-stack development internship. The internship included eight assigned tasks, with code submissions maintained on GitHub.</p>
-            <p class="note">See the repository for the submitted task implementations and exact project scope.</p>
-            <div class="tag-row"><span class="tag">Web development</span><span class="tag">Git</span><span class="tag">GitHub</span></div>
-            <div class="project-bottom"><a href="https://github.com/DARSHAN13302/fullstack-cognitive-Cognifyz" target="_blank" rel="noreferrer">Source repository ↗</a><span>Completed</span></div>
+          <article class="approach-card">
+            <span class="approach-number">03</span>
+            <h3>Report</h3>
+            <p>Communicate findings, confidence and limitations so a human can decide what action is appropriate.</p>
+            <span class="approach-caption">EVIDENCE / REVIEW / FEEDBACK</span>
           </article>
         </div>
-        <div class="hero-actions"><a class="button secondary" href="https://github.com/DARSHAN13302?tab=repositories" target="_blank" rel="noreferrer">Browse all repositories ↗</a></div>
+
+        <div class="architecture-panel">
+          <div>
+            <p class="panel-label">REFERENCE ARCHITECTURE</p>
+            <h3>Small components.<br>Clear boundaries.</h3>
+            <p>For audit and monitoring tools, keep collection separate from analysis and reporting. This makes scope, permissions and test coverage easier to reason about.</p>
+          </div>
+          <div class="architecture-flow" role="img" aria-label="Reference flow from read-only collectors to normalization, rules and evidence reports">
+            <div class="architecture-step"><span>01</span><strong>Collectors</strong><small>Read-only signals</small></div>
+            <span class="architecture-arrow" aria-hidden="true">→</span>
+            <div class="architecture-step"><span>02</span><strong>Normalize</strong><small>Consistent records</small></div>
+            <span class="architecture-arrow" aria-hidden="true">→</span>
+            <div class="architecture-step"><span>03</span><strong>Evaluate</strong><small>Explicit checks</small></div>
+            <span class="architecture-arrow" aria-hidden="true">→</span>
+            <div class="architecture-step"><span>04</span><strong>Report</strong><small>Human review</small></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="experience">
-      <div class="shell">
-        <div class="section-head">
-          <div><div class="kicker">04 / Experience & education</div><h2>Learning through work.</h2></div>
-          <p class="section-intro">Experience entries are limited to roles and dates shared in my career records.</p>
+    <section class="content-section section-muted" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">04 — TOOLKIT</p>
+          <h2>Tools I’m <span class="headline-accent">working with.</span></h2>
+          <p class="section-summary">Grouped by practical use. The list reflects learning and project exposure, not a claim of equal proficiency in every tool.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-group"><span class="skill-index">A / SECURITY</span><h3>Security & systems</h3><p>Linux · Windows fundamentals · Security auditing · OSINT · Process and service concepts · Threat modelling fundamentals</p></article>
+          <article class="skill-group"><span class="skill-index">B / DEVELOPMENT</span><h3>Programming & backend</h3><p>Python · JavaScript · TypeScript · Java · FastAPI · REST APIs · Git · SQL / NoSQL fundamentals</p></article>
+          <article class="skill-group"><span class="skill-index">C / DELIVERY</span><h3>Cloud & DevOps</h3><p>Docker · Kubernetes fundamentals · GitHub Actions · CI/CD · Linux CLI · Cloud deployment fundamentals</p></article>
+          <article class="skill-group"><span class="skill-index">D / INTELLIGENCE</span><h3>AI & data</h3><p>Generative AI · RAG concepts · AI agents · Context engineering · MongoDB · Data and workflow automation</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">05 — EXPERIENCE</p>
+          <h2>Learning by <span class="headline-accent">doing the work.</span></h2>
+          <p class="section-summary">Selected internships, project work and professional experience. Dates and role descriptions are kept factual.</p>
         </div>
         <div class="timeline">
-          <article class="timeline-card">
-            <div class="timeline-date">NOV 2026 — PRESENT</div>
-            <div><h3>Cybersecurity Intern</h3><div class="org">Unified Mentor</div><p>Current learning and internship exposure includes Linux, Python, SQL, SIEM fundamentals, IDS, security monitoring and log analysis, network security, threat detection, incident response and OSINT.</p></div>
+          <article class="timeline-item">
+            <span class="timeline-date">NOV 2026 — FEB 2027</span>
+            <div class="timeline-body"><div class="timeline-title"><h3>Cybersecurity Intern</h3><span class="timeline-org">Unified Mentor</span></div><span class="timeline-badge">ONGOING</span><p>Working on two defensive cybersecurity project statements: Linux privilege-auditing automation and Windows service/process monitoring. Internship evaluation and final outcomes are pending.</p></div>
           </article>
-          <article class="timeline-card">
-            <div class="timeline-date">OCT — NOV 2026</div>
-            <div><h3>Full-Stack Development Intern · Virtual</h3><div class="org">Cognifyz Technologies</div><p>Completed a virtual internship from 15 October to 15 November 2026, delivering eight assigned tasks and publishing development work to GitHub.</p></div>
+          <article class="timeline-item">
+            <span class="timeline-date">DEC 2026 — PRESENT</span>
+            <div class="timeline-body"><div class="timeline-title"><h3>Business Development Executive</h3><span class="timeline-org">Daasho</span></div><p>Current professional experience outside the primary engineering track.</p></div>
           </article>
-          <article class="timeline-card">
-            <div class="timeline-date">JUL 2026 — PRESENT</div>
-            <div><h3>Freelance AI Trainer</h3><div class="org">Handshake AI</div><p>Contribute to AI training tasks that require careful evaluation, reasoning and adherence to task-specific guidelines.</p></div>
+          <article class="timeline-item">
+            <span class="timeline-date">OCT — NOV 2026</span>
+            <div class="timeline-body"><div class="timeline-title"><h3>Full-Stack Development Virtual Intern</h3><span class="timeline-org">Cognifyz</span></div><p>Completed assigned virtual internship tasks. The work is documented in the public project repository.</p><a class="inline-link" href="https://github.com/DARSHAN13302/fullstack-cognitive-Cognifyz" target="_blank" rel="noopener noreferrer">View task repository ↗</a></div>
           </article>
-          <article class="timeline-card">
-            <div class="timeline-date">COMPLETED · DEC 2026</div>
-            <div><h3>SAP FICO Intern</h3><div class="org">YuvaIntern · Certificate of Experience</div><p>Completed an internship in the SAP FICO role. Certificate issued 3 December 2026; certificate number YI/2026/225910/483465.</p></div>
+          <article class="timeline-item">
+            <span class="timeline-date">JUL 2026</span>
+            <div class="timeline-body"><div class="timeline-title"><h3>Freelance AI Trainer</h3><span class="timeline-org">Handshake AI</span></div><p>Freelance AI training work. Add specific task details and deliverables when ready for public disclosure.</p></div>
           </article>
-        </div>
-        <div class="education">
-          <article class="timeline-card"><div><h3>B.Tech · Electronics and Communication Engineering</h3><div class="org">PES University · Bengaluru</div><p>December 2020 – July 2026 · CGPA 6.00 / 10.00</p></div></article>
-          <article class="timeline-card"><div><h3>Pre-University · PCMB</h3><div class="org">Hassan MDR Science PU College</div><p>2020 · 88.50%</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="shell">
-        <div class="section-head">
-          <div><div class="kicker">05 / Technical toolkit</div><h2>What I use and what I’m learning.</h2></div>
-          <p class="section-intro">Grouped by current exposure so recruiters can distinguish project use from ongoing study.</p>
-        </div>
-        <div class="skill-columns">
-          <article class="skill-panel">
-            <h3>Project & internship exposure</h3>
-            <p>Tools and concepts used across repositories, coursework and internship tasks.</p>
-            <div class="tag-row"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Linux</span><span class="tag">Networking</span><span class="tag">REST APIs</span><span class="tag">Audit logging</span><span class="tag">Authentication</span></div>
+          <article class="timeline-item">
+            <span class="timeline-date">MAY — JUL 2026</span>
+            <div class="timeline-body"><div class="timeline-title"><h3>Research / Engineering Collaboration</h3><span class="timeline-org">PVL</span></div><p>Research and engineering collaboration. Specific contribution details can be added when approved for publication.</p></div>
           </article>
-          <article class="skill-panel">
-            <h3>Currently strengthening</h3>
-            <p>Areas being practised for entry-level software and systems roles.</p>
-            <div class="tag-row"><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">DSA</span><span class="tag">Java</span><span class="tag">AWS fundamentals</span><span class="tag">Docker</span><span class="tag">Kubernetes / GKE</span><span class="tag">Verilog</span><span class="tag">RTL</span><span class="tag">SIEM</span><span class="tag">IDS</span><span class="tag">OSINT</span></div>
+          <article class="timeline-item">
+            <span class="timeline-date">MAR — JUN 2026</span>
+            <div class="timeline-body"><div class="timeline-title"><h3>Business Development Executive</h3><span class="timeline-org">PhonePe</span></div><p>Business development experience supporting communication, coordination and customer-facing execution.</p></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="credentials">
-      <div class="shell">
-        <div class="section-head">
-          <div><div class="kicker">06 / Credentials & learning</div><h2>Courses, badges and practice.</h2></div>
-          <p class="section-intro">Credential names and certificate details are shown where available; learning-platform profiles provide additional evidence.</p>
-        </div>
-        <div class="credentials">
-          <article class="credential-card">
-            <div class="issuer">Google</div><h3>Google Cybersecurity Professional Certificate</h3>
-            <p>Completed October 2026. Learning included cybersecurity foundations, Linux, Python, SQL, SIEM and IDS concepts.</p>
+    <section class="content-section section-muted" id="education">
+      <div class="container education-grid">
+        <div>
+          <div class="section-heading">
+            <p class="eyebrow">06 — EDUCATION</p>
+            <h2>Foundations in <span class="headline-accent">engineering.</span></h2>
+          </div>
+          <article class="education-card">
+            <span class="education-year">2020–2024 BATCH · RESULTS JUL 2026</span>
+            <h3>Bachelor of Technology</h3>
+            <p class="education-subtitle">Electronics and Communication Engineering</p>
+            <p>PES University · Bengaluru, India</p>
           </article>
-          <article class="credential-card">
-            <div class="issuer">Cisco Networking Academy</div><h3>Networking & Cybersecurity Learning</h3>
-            <p>Completed modules include Introduction to Cybersecurity, Networking Basics, Introduction to Python, Networking Protocols, Network Communication, Network Access, Network Defense, System Safeguards, Threat Analysis, Resource Specialist and Cybersecurity Administration.</p>
+          <article class="education-card">
+            <span class="education-year">2018–2020</span>
+            <h3>Pre-University Course</h3>
+            <p class="education-subtitle">PCMB · 88.50%</p>
+            <p>PU College, Hassan</p>
           </article>
-          <article class="credential-card">
-            <div class="issuer">MongoDB · Credly</div><h3>AI and Data Platform Badges</h3>
-            <p>Badges shared include AI and Innovation: How MongoDB Enables a Resilient AI Strategy, Building AI Agents, and Building RAG Apps. Part of an 11-badge Credly collection.</p>
-          </article>
-          <article class="credential-card">
-            <div class="issuer">HCL GUVI</div><h3>DevOps on Google Kubernetes Engine (GKE)</h3>
-            <p>Credential ID: W5n07ABv792661121u.</p>
-          </article>
-          <article class="credential-card">
-            <div class="issuer">YuvaIntern</div><h3>SAP FICO · Certificate of Experience</h3>
-            <p>Internship completion certificate issued 3 December 2026. Certificate No: YI/2026/225910/483465.</p>
-          </article>
-          <article class="credential-card">
-            <div class="issuer">TryHackMe</div><h3>Hands-on cybersecurity learning</h3>
-            <p>Completed rooms and learning activities include OhSINT, Intro to LAN, HTTP in Detail, Guided Pentest: Web, MD2PDF and other beginner security labs.</p>
+          <article class="education-card">
+            <span class="education-year">2018</span>
+            <h3>Secondary School Leaving Certificate</h3>
+            <p class="education-subtitle">89.92%</p>
           </article>
         </div>
-        <p class="disclaimer">Some badges and course records are grouped here for readability. Individual certificate verification links can be added when the public credential URLs are available. No unprovided Credly URL or certificate number is assumed.</p>
-      </div>
-    </section>
-
-    <section id="profiles">
-      <div class="shell">
-        <div class="section-head">
-          <div><div class="kicker">07 / Find me online</div><h2>Profiles & public learning trail.</h2></div>
-          <p class="section-intro">Code, coding practice, cybersecurity labs and professional updates.</p>
-        </div>
-        <div class="links-grid">
-          <a class="link-card" href="https://github.com/DARSHAN13302" target="_blank" rel="noreferrer"><span><strong>GitHub</strong><small>Code & repositories</small></span><span class="link-arrow">↗</span></a>
-          <a class="link-card" href="https://www.linkedin.com/in/darshan-ss-dss/" target="_blank" rel="noreferrer"><span><strong>LinkedIn</strong><small>Professional profile</small></span><span class="link-arrow">↗</span></a>
-          <a class="link-card" href="https://www.hackerrank.com/profile/pes1ug20ec352" target="_blank" rel="noreferrer"><span><strong>HackerRank</strong><small>Coding practice</small></span><span class="link-arrow">↗</span></a>
-          <a class="link-card" href="https://leetcode.com/u/darshan13302/" target="_blank" rel="noreferrer"><span><strong>LeetCode</strong><small>Problem solving</small></span><span class="link-arrow">↗</span></a>
-          <a class="link-card" href="https://www.geeksforgeeks.org/profile/pes1ug20ec352" target="_blank" rel="noreferrer"><span><strong>GeeksforGeeks</strong><small>DSA & computer science</small></span><span class="link-arrow">↗</span></a>
-          <a class="link-card" href="https://www.freecodecamp.org/soshida" target="_blank" rel="noreferrer"><span><strong>freeCodeCamp</strong><small>Web development learning</small></span><span class="link-arrow">↗</span></a>
-          <a class="link-card" href="https://tryhackme.com/p/pes1ug20ec352" target="_blank" rel="noreferrer"><span><strong>TryHackMe</strong><small>Cybersecurity labs</small></span><span class="link-arrow">↗</span></a>
-          <a class="link-card" href="https://bsky.app/profile/dss20ec352.bsky.social" target="_blank" rel="noreferrer"><span><strong>Bluesky</strong><small>Social updates</small></span><span class="link-arrow">↗</span></a>
-          <a class="link-card" href="https://x.com/DarshanPes13302" target="_blank" rel="noreferrer"><span><strong>X</strong><small>Social updates</small></span><span class="link-arrow">↗</span></a>
-          <a class="link-card" href="https://discord.com/users/1527262963289948242" target="_blank" rel="noreferrer"><span><strong>Discord</strong><small>Community profile</small></span><span class="link-arrow">↗</span></a>
-          <a class="link-card" href="mailto:darshan13302@gmail.com"><span><strong>Email</strong><small>darshan13302@gmail.com</small></span><span class="link-arrow">↗</span></a>
-          <div class="link-card" aria-label="Credly badges"><span><strong>Credly</strong><small>11 digital badges · profile URL pending</small></span><span class="link-arrow">•</span></div>
+        <div class="credentials-column" id="credentials">
+          <div class="section-heading">
+            <p class="eyebrow">07 — CREDENTIALS</p>
+            <h2>Structured <span class="headline-accent">learning.</span></h2>
+          </div>
+          <div class="credential-list">
+            <article class="credential-item"><span class="credential-mark">01</span><div><h3>Google Cybersecurity Professional Certificate</h3><p>Completed · October 2026</p></div></article>
+            <article class="credential-item"><span class="credential-mark">02</span><div><h3>Cisco Introduction to Cybersecurity</h3><p>Completed · credential link to be added</p></div></article>
+            <article class="credential-item"><span class="credential-mark">03</span><div><h3>HCL GUVI — DevOps on Google Kubernetes Engine</h3><p>Course credential · link to be added</p></div></article>
+            <article class="credential-item"><span class="credential-mark">04</span><div><h3>Credly technical badges</h3><p>Selected badges include AI Agents, RAG and MongoDB AI & Innovation · December 2026</p></div></article>
+            <article class="credential-item"><span class="credential-mark">05</span><div><h3>Scaler Cybersecurity</h3><p>Course enrolment / learning in progress</p></div></article>
+          </div>
+          <p class="credentials-note">Credential verification links and badge IDs will be added before final résumé distribution.</p>
         </div>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="shell">
-        <div class="contact-box">
-          <div><div class="kicker">08 / Contact</div><h2>Let’s build something useful.</h2><p>Open to entry-level opportunities, internships, technical collaboration and feedback on projects.</p></div>
-          <a class="button primary" href="mailto:darshan13302@gmail.com">Email Darshan ↗</a>
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">08 — CONTACT</p>
+          <h2>Let’s talk about<br><span class="headline-accent">secure engineering.</span></h2>
+          <p class="contact-copy">For entry-level cybersecurity, information security, systems and software engineering opportunities, project collaboration or technical discussion.</p>
+        </div>
+        <div class="contact-panel">
+          <a class="contact-row" href="mailto:darshan13302@gmail.com"><span>Email</span><strong>darshan13302@gmail.com</strong><b aria-hidden="true">↗</b></a>
+          <a class="contact-row" href="https://www.linkedin.com/in/darshan-ss-dss/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>darshan-ss-dss</strong><b aria-hidden="true">↗</b></a>
+          <a class="contact-row" href="https://github.com/DARSHAN13302" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>DARSHAN13302</strong><b aria-hidden="true">↗</b></a>
+          <a class="contact-resume" href="resume.html">Open printable résumé <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="shell">
-      <div class="foot"><span>© <span id="year"></span> DARSHAN S S · SOSHIDA</span><span>Built with HTML, CSS & JavaScript · Hosted on GitHub Pages</span></div>
-      <p class="disclaimer">Portfolio notes: AegisOps is a client-side simulation, SocietyDesk is early development, and Spoke is a front-end prototype. Please refer to each repository for current scope, setup instructions and limitations. This site does not claim that these prototypes are production services.</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#home">DS<span> / </span>Darshan S S</a>
+      <p>Built with clarity, care and a security-first mindset.</p>
+      <p>© <span data-year>2026</span> Darshan S S</p>
     </div>
   </footer>
-
-  <script>
-    const menuButton = document.getElementById("menuButton");
-    const navLinks = document.getElementById("navLinks");
-    menuButton.addEventListener("click", function () {
-      const isOpen = navLinks.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-    });
-    navLinks.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navLinks.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-      });
-    });
-    document.querySelectorAll(".filter").forEach(function (button) {
-      button.addEventListener("click", function () {
-        const filter = button.dataset.filter;
-        document.querySelectorAll(".filter").forEach(function (item) {
-          item.setAttribute("aria-pressed", String(item === button));
-        });
-        document.querySelectorAll(".project-card").forEach(function (card) {
-          const tags = card.dataset.tags.split(" ");
-          card.hidden = filter !== "all" && !tags.includes(filter);
-        });
-      });
-    });
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>
