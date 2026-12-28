@@ -1,39 +1,42 @@
 # Darshan S S — Engineering Portfolio
 
 **Primary live site:** https://darshan13302-portfolio.vercel.app/  
-**GitHub Pages mirror:** https://darshan13302.github.io/cv-portfolio/  
 **Printable résumé:** https://darshan13302-portfolio.vercel.app/resume.html  
+**GitHub Pages mirror:** https://darshan13302.github.io/cv-portfolio/  
 **Source:** https://github.com/DARSHAN13302/cv-portfolio
 
-A responsive, accessible personal portfolio for Darshan S S, focused on cybersecurity, information security, systems engineering, DevSecOps and software development.
+A responsive, accessible personal portfolio for Darshan S S, focused on cybersecurity, information security, systems engineering, DevSecOps, AI and software development.
 
-## Highlights
+## Portfolio sections
 
-- Responsive, accessible static website with semantic HTML, CSS and vanilla JavaScript.
-- Project cards with category filters and explicit maturity labels.
-- Dedicated printable résumé page (use **Print / Save as PDF**).
-- Search and social metadata, canonical URL and Person structured data.
-- No runtime framework, database, paid theme, analytics SDK or external JavaScript dependency.
+- Professional introduction and profile summary.
+- Featured defensive-security, endpoint, AI-security and platform projects.
+- Additional VLSI/RTL, hardware-analysis, AI-learning, electronics-discovery and product case-study projects.
+- Evidence-backed project achievements and milestones.
+- Skills grouped by cybersecurity, programming, backend/web, DevOps, AI/data and digital design.
+- Internship and professional experience, education, certifications and ongoing learning.
+- Public professional, coding and cybersecurity learning profiles.
+- Printable résumé page with Print / Save as PDF.
 
-## Featured work
+## Evidence and accuracy
 
-- **Linux Privilege Auditor:** read-only Linux audit toolkit in development. Source is private during active development.
-- **EndpointGuard:** Windows service/process monitoring project in development.
-- **AegisOps:** AI-agent/removable-media security concept; current portfolio demo includes simulated client-side behaviour and does not protect live assets.
-- **SocietyDesk:** early-development platform case study; not for real resident data at this stage.
-- **Spoke:** front-end reservation prototype using sample data.
+- **Verilog Digital Design:** repository documents a 4-bit synchronous counter advanced testbench with 30/30 checks passed; also includes SIPO, 8-operation ALU and sequence detector exercises.
+- **OrgAtlas:** repository documents 24 role profiles with 13 structured fields per profile and read-only API endpoints.
+- **SocietyDesk:** v0.1.x repository documents invite registration, lockout, role checks, tenant isolation, audit logging, security headers, rate limiting and PostgreSQL-backed tests. The wider product remains early development; do not store real resident data.
+- **Cognifyz:** public repository covers Tasks 1–8 with verification scripts/output.
+- **HAWK:** all included benchmark rows are synthetic demonstration data; they are not measured hardware results.
+- **AegisOps:** defensive-first early-stage project. It does not ingest live endpoint/EDR telemetry or perform USB control, autonomous containment or live protection.
+- **Spoke:** front-end prototype using sample data; no live availability or real reservations.
 
-Project status and limitations are intentionally stated. Technology exposure is not presented as expert-level proficiency, and the portfolio does not invent project metrics, testimonials or client outcomes.
+Achievements listed are project and repository evidence, not claims of external awards or professional certifications. Profile links use recorded handles and should be checked for correct public-account resolution before broad distribution. Credential issuer URLs and the public Credly collection URL still need to be added.
 
 ## Local preview
-
-Open `index.html` directly in a browser, or use a local static server:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Open `http://localhost:8000`.
 
 ## Quality checks
 
@@ -44,12 +47,12 @@ node --check assets/site.js
 
 GitHub Actions runs these checks for pushes to `main` and pull requests targeting `main`.
 
-## Deployment and domains
+## Deployment
 
-- **Vercel:** Git-connected deployment from the `main` branch. Pushes to `main` trigger automatic production deployment and preview URLs are provided for pull requests.
-- **GitHub Pages:** the existing Pages project remains available as a mirror at `https://darshan13302.github.io/cv-portfolio/`.
-- **Free branded hostnames:** `*.vercel.app` and `*.github.io` are provided by the hosting platforms.
-- A custom domain such as `www.darshan.me` requires separate registration and renewal; it is not included in the free hosting subdomain.
+Vercel production: https://darshan13302-portfolio.vercel.app/  
+GitHub Pages mirror: https://darshan13302.github.io/cv-portfolio/
+
+The Vercel project is linked to the `main` branch and uses the Git-connected automatic deployment flow. A custom domain such as `www.darshan.me` requires separate registration and renewal; the free hosting hostname is provided by Vercel.
 
 ## Maintainer
 
