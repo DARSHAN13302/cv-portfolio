@@ -537,6 +537,16 @@ a.profile-card:hover { color: var(--text); transform: none; border-color: rgba(2
 .resume-entry-title { display: flex; justify-content: space-between; gap: 14px; font-weight: 700; }
 .resume-footnote { margin-top: 22px; }
 
+@media (min-width: 721px) and (max-width: 900px) {
+  .nav-wrap { flex-wrap: wrap; }
+  .primary-nav {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    max-width: 100%;
+    gap: 8px 14px;
+  }
+}
 @media (max-width: 1040px) {
   .primary-nav { gap: 11px; }
   .primary-nav a { font-size: 12px; }
