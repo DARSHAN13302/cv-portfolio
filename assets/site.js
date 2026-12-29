@@ -90,47 +90,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  var copyFeedback = document.getElementById('copy-feedback');
-  document.querySelectorAll('[data-copy]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      var value = button.getAttribute('data-copy') || '';
-      if (!value) return;
-
-      function showCopyResult(success) {
-        if (copyFeedback) {
-          copyFeedback.textContent = success
-            ? 'Email address copied to clipboard.'
-            : 'Copy is unavailable in this browser. Select the email address above.';
-        }
-        button.setAttribute('aria-label', success ? 'Email address copied' : 'Copy unavailable');
-      }
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(value).then(function () {
-          showCopyResult(true);
-        }).catch(function () {
-          showCopyResult(false);
-        });
-      } else {
-        var helper = document.createElement('textarea');
-        helper.value = value;
-        helper.setAttribute('readonly', '');
-        helper.style.position = 'fixed';
-        helper.style.opacity = '0';
-        document.body.appendChild(helper);
-        helper.select();
-        var success = false;
-        try {
-          success = document.execCommand('copy');
-        } catch (error) {
-          success = false;
-        }
-        helper.remove();
-        showCopyResult(success);
-      }
-    });
-  });
-
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('primary-nav');
   if (toggle && nav) {
