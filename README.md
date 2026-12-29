@@ -28,7 +28,7 @@ A responsive, accessible personal portfolio for Darshan S S, focused on cybersec
 - **AegisOps:** defensive-first early-stage project. It does not ingest live endpoint/EDR telemetry or perform USB control, autonomous containment or live protection.
 - **Spoke:** front-end prototype using sample data; no live availability or real reservations.
 
-Achievements listed are project and repository evidence, not claims of external awards or professional certifications. Profile links use recorded handles and should be checked for correct public-account resolution before broad distribution. Credential issuer URLs and the public Credly collection URL still need to be added.
+Achievements listed are project and repository evidence, not claims of external awards or professional certifications. Profile links use the recorded public handles. HackerOne uses `digi-tech-dss`; the Credly public badge wallet is `dss13` and displayed 11 badges when last checked on 29 December 2026.
 
 ## Local preview
 
@@ -57,6 +57,15 @@ The Vercel project is linked to the `main` branch and uses the Git-connected aut
 ## Maintainer
 
 Darshan S S  
-Email: darshan13302@gmail.com  
 GitHub: https://github.com/DARSHAN13302  
-LinkedIn: https://www.linkedin.com/in/darshan-ss-dss/
+Professional contact: https://www.linkedin.com/in/darshan-ss-dss/
+
+
+## Legal and privacy notices
+
+- Privacy notice: https://darshan13302-portfolio.vercel.app/privacy.html
+- Terms of use: https://darshan13302-portfolio.vercel.app/terms.html
+- Cookies and browser storage: https://darshan13302-portfolio.vercel.app/cookies.html
+- Security and responsible use: https://darshan13302-portfolio.vercel.app/security.html
+
+The public website does not publish a personal email address or mobile number. Professional contact is routed through LinkedIn. The website's browser-side script stores only user-selected theme, typeface and accent preferences in local storage; see the privacy and browser-storage notices for hosting-provider and third-party processing details.
