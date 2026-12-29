@@ -9,11 +9,17 @@
   <title>Résumé | Darshan S S</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body class="resume-page">
   <header class="resume-topbar">
     <div class="container resume-topbar-inner">
       <a class="resume-back" href="index.html">← Back to portfolio</a>
+      <div class="appearance-controls" aria-label="Appearance settings">
+<button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Light</span></button>
+<label class="appearance-select font-control"><span aria-hidden="true">Aa</span><select id="font-select" aria-label="Typeface"><option value="sans">Sans</option><option value="editorial">Editorial</option><option value="mono">Mono</option></select></label>
+<label class="appearance-select accent-control"><span class="accent-dot" aria-hidden="true"></span><select id="accent-select" aria-label="Accent colour"><option value="ocean">Ocean</option><option value="violet">Violet</option><option value="mint">Mint</option></select></label>
+</div>
       <div class="resume-actions">
         <a href="index.html#contact">Contact</a>
         <button class="print-button" type="button" id="print-resume">Print / Save as PDF</button>
@@ -37,7 +43,8 @@
 
     <section class="resume-section">
       <h2>Professional Summary</h2>
-      <p>Electronics and Communication Engineering graduate from PES University focused on cybersecurity and information security, with supporting interests in systems engineering, DevSecOps, AI and software development. Builds practical projects around defensive auditing, endpoint visibility, automation and clear technical reporting. Values read-only-by-default assessment, explicit scope and verifiable engineering evidence.</p>
+      <p>Electronics and Communication Engineering graduate from PES University pursuing early-career opportunities in cybersecurity and information security. Focus areas include defensive security, SOC/blue-team foundations, Linux and Windows systems visibility, security automation and DevSecOps. Builds bounded, testable projects with explicit scope, reproducible validation and clear technical evidence.</p>
+      <p><strong>Target roles:</strong> Junior Security Analyst · SOC Analyst (L1) · Cybersecurity Engineer · Blue Team / Vulnerability Assessment Intern · DevSecOps Intern.</p>
     </section>
 
     <section class="resume-section">
@@ -68,6 +75,14 @@
       <div class="resume-entry">
         <div class="resume-entry-title"><span>SocietyDesk</span><span class="resume-entry-meta">Early development</span></div>
         <p>Society-management platform case study focused on workflows and access boundaries. Not intended for real resident data at this stage.</p>
+      </div>
+      <div class="resume-entry">
+        <div class="resume-entry-title"><span>USB Sentinel — Device Control & Monitoring Framework</span><span class="resume-entry-meta">0.2.0-alpha / local prototype</span></div>
+        <p>Read-only removable-storage inventory, bounded connection-event polling, VID/PID and optional hashed-serial policy evaluation, and JSONL event output. Seven local tests passed against synthetic fixtures. Policy decisions are simulation-only; no operating-system enforcement or physical-device coverage is claimed.</p>
+      </div>
+      <div class="resume-entry">
+        <div class="resume-entry-title"><span>Safe Payload Obfuscation Lab (SPOL)</span><span class="resume-entry-meta">1.0.0 / defensive training lab</span></div>
+        <p>Python lab for reversible text representations and controlled normalization using exactly three fixed printable LAB markers. The release validation recorded 62 tests; executable payloads, shellcode, process execution, network transfer and real AV/EDR bypass testing are out of scope.</p>
       </div>
       <div class="resume-entry">
         <div class="resume-entry-title"><span>Spoke</span><span class="resume-entry-meta">Prototype</span></div>
@@ -111,10 +126,11 @@
     </section>
     <section class="resume-section">
       <h2>Public Technical Profiles</h2>
-      <p>GitHub: github.com/DARSHAN13302 · LinkedIn: linkedin.com/in/darshan-ss-dss · TryHackMe: pes1ug20ec352 · Hack The Box: pes1ug20ec352</p>
-      <p>LeetCode: darshan13302 · HackerRank: pes1ug20ec352 · GeeksforGeeks: pes1ug20ec352 · freeCodeCamp: soshida</p>
-      <p>X: @DarshanPes13302 · Bluesky: dss20ec352</p>
-      <p>Credly: 11 badges reported; direct public collection URL to be added.</p>
+      <p><strong>Professional:</strong> <a href="https://www.linkedin.com/in/darshan-ss-dss/">LinkedIn</a> · <a href="https://github.com/DARSHAN13302">GitHub</a></p>
+      <p><strong>Cybersecurity labs:</strong> <a href="https://tryhackme.com/p/pes1ug20ec352">TryHackMe</a> · <a href="https://app.hackthebox.com/profile/overview/pes1ug20ec352">Hack The Box</a></p>
+      <p><strong>Programming:</strong> <a href="https://leetcode.com/u/darshan13302/">LeetCode</a> · <a href="https://www.hackerrank.com/profile/pes1ug20ec352">HackerRank</a> · <a href="https://www.geeksforgeeks.org/user/pes1ug20ec352/">GeeksforGeeks</a> · <a href="https://www.freecodecamp.org/soshida">freeCodeCamp</a></p>
+      <p><strong>Community:</strong> <a href="https://x.com/DarshanPes13302">X</a> · <a href="https://bsky.app/profile/dss20ec352.bsky.social">Bluesky</a></p>
+      <p><strong>HackerOne:</strong> profile URL pending. <strong>Credly:</strong> 11 badges reported; public collection URL pending.</p>
     </section>
     <section class="resume-section">
       <h2>Experience</h2>
