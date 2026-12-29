@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">DSS unicorn cyber emblem</title>
+  <desc id="desc">A luminous unicorn profile inside a shield and circuit halo, with subtle saffron, white and green accents.</desc>
+  <defs>
+    <linearGradient id="ring" x1="65" y1="80" x2="445" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#72F4FF"/><stop offset=".42" stop-color="#278BFF"/><stop offset=".72" stop-color="#A27BFF"/><stop offset="1" stop-color="#F28CFF"/></linearGradient>
+    <linearGradient id="mane" x1="126" y1="150" x2="330" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#5AF3F5"/><stop offset=".52" stop-color="#438BFF"/><stop offset="1" stop-color="#C18AFF"/></linearGradient>
+    <linearGradient id="horn" x1="236" y1="82" x2="316" y2="181" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF6C9"/><stop offset=".35" stop-color="#77F2FF"/><stop offset=".72" stop-color="#6C91FF"/><stop offset="1" stop-color="#D78BFF"/></linearGradient>
+    <linearGradient id="face" x1="182" y1="139" x2="344" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#D9F4FF"/><stop offset="1" stop-color="#94B8E8"/></linearGradient>
+    <linearGradient id="shield" x1="133" y1="94" x2="381" y2="427" gradientUnits="userSpaceOnUse"><stop stop-color="#133A5B" stop-opacity=".96"/><stop offset="1" stop-color="#08172B" stop-opacity=".98"/></linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <circle cx="256" cy="256" r="239" fill="#061426"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#183C5B" stroke-width="2"/>
+  <circle cx="256" cy="256" r="216" fill="none" stroke="url(#ring)" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M99 174 A184 184 0 0 1 176 91" fill="none" stroke="#FF9B48" stroke-width="7" stroke-linecap="round"/>
+  <path d="M176 91 A184 184 0 0 1 256 72" fill="none" stroke="#F4F8FF" stroke-width="7" stroke-linecap="round"/>
+  <path d="M256 72 A184 184 0 0 1 337 91" fill="none" stroke="#55D69A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M256 82 381 128v119c0 81-48 139-125 184-77-45-125-103-125-184V128Z" fill="url(#shield)" stroke="#7ADDF7" stroke-opacity=".7" stroke-width="5"/>
+  <path d="M145 211h-27v-32h-18m18 32v32h27M367 211h27v-32h18m-18 32v32h-27" fill="none" stroke="#49DFF4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+  <circle cx="100" cy="179" r="7" fill="#FFB35F"/><circle cx="412" cy="179" r="7" fill="#65E5B1"/>
+  <path d="M174 212c-18-31-11-58 12-75 20-15 40-5 49 16l14 31c17-15 39-19 57-8 20 11 25 34 39 48 8 8 15 13 20 18 7 7 3 18-7 22l-24 9c-9 31-39 44-65 33-27 14-60 2-70-25-26-16-38-43-25-69Z" fill="url(#face)" stroke="#E9F8FF" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m235 165 73-102-34 122c-10-12-23-18-39-20Z" fill="url(#horn)" stroke="#D8F8FF" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M192 142c-25 11-35 32-25 53 8 16 25 25 42 30-21 15-28 33-19 51 7 15 20 25 38 27-15 15-16 31-3 43-44-10-75-45-80-86-5-48 12-91 47-118Z" fill="url(#mane)" opacity=".95"/>
+  <path d="M181 162c-29 31-25 63 8 86M164 228c-20 31-7 64 28 78M197 274c-6 20 2 37 21 49" fill="none" stroke="#79F3FF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M310 214c7 4 15 4 22 0" fill="none" stroke="#17385E" stroke-width="5" stroke-linecap="round"/><circle cx="311" cy="209" r="5" fill="#0A2645"/>
+  <path d="M324 258c-12 10-25 13-39 11" fill="none" stroke="#507BA8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M146 322c33 25 72 37 110 37 39 0 78-12 110-37" fill="none" stroke="url(#ring)" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  <path d="M214 384h84M256 369v29m-14-15h28" stroke="#5FE8F1" stroke-width="4" stroke-linecap="round" opacity=".9"/><circle cx="256" cy="414" r="7" fill="#8CEBFF" filter="url(#glow)"/>
+</svg>
