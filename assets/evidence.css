@@ -79,3 +79,14 @@
 @media (prefers-reduced-motion: reduce) {
  .evidence-page *, .evidence-page *::before, .evidence-page *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+
+/* Brand-led profile directory */
+.evidence-page .profile-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.evidence-page .profile-directory-card{min-height:220px}
+:root[data-theme="light"] .evidence-card-accent{border-color:rgba(8,126,170,.3)}
+:root[data-accent="violet"] .evidence-card-accent{border-color:rgba(139,112,245,.42)}
+:root[data-accent="mint"] .evidence-card-accent{border-color:rgba(25,169,133,.42)}
+@media(max-width:900px){.evidence-page .profile-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.evidence-page .profile-directory-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.evidence-page .profile-directory-grid{grid-template-columns:1fr}}

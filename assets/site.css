@@ -734,3 +734,33 @@ a.profile-card:hover{transform:translateY(-3px);border-color:var(--blue);backgro
 @media(max-width:420px){.appearance-select>span{display:none}.appearance-select select{width:48px}.identity-status{font-size:8px;padding:6px}.hero-focus-grid{grid-template-columns:1fr}.hero-social-links a span{display:none}.hero-social-links a{width:35px;height:35px;justify-content:center}.hero-social-links img{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.project-cover,.project-card,.button{transition:none!important}}
 @media print{.appearance-controls,.theme-toggle,.font-control,.accent-control{display:none!important}}
+
+
+/* Appearance preference controls and profile identity card layout */
+.appearance-controls{display:inline-flex;align-items:center;gap:6px}
+.appearance-select{min-width:0}
+.appearance-select:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.resume-topbar-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.resume-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-left:auto}
+.resume-actions .appearance-controls{margin-right:4px}
+.resume-actions .appearance-select{height:34px}
+.resume-actions .theme-toggle{height:34px}
+.resume-page .resume-topbar{padding-block:12px}
+.resume-page .appearance-controls select{font-size:10px}
+.profile-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.profile-directory-card{display:flex;min-width:0;min-height:218px;flex-direction:column;align-items:flex-start;padding:21px;border:1px solid var(--line);border-radius:17px;background:var(--panel);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+a.profile-directory-card:hover{transform:translateY(-3px);border-color:var(--blue);color:var(--text);text-decoration:none;box-shadow:var(--shadow)}
+.profile-directory-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-bottom:17px}
+.profile-directory-logo{display:grid;place-items:center;width:48px;height:48px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.profile-directory-logo img{width:27px;height:27px;object-fit:contain;display:block}
+.profile-directory-category{color:var(--faint);font-size:9px;font-weight:800;letter-spacing:.12em;text-align:right}
+.profile-directory-card h3{margin:0 0 3px;color:var(--text);font-size:20px;letter-spacing:-.035em}
+.profile-directory-handle{margin:0 0 8px;color:var(--blue);font-size:12px;font-weight:750}
+.profile-directory-description{margin:0 0 15px;color:var(--muted);font-size:12px;line-height:1.6}
+.profile-directory-action{margin-top:auto;color:var(--blue);font-size:11px;font-weight:800}
+.profile-directory-pending{border-style:dashed;background:transparent}
+.profile-directory-pending .profile-directory-logo{background:var(--blue-soft)}
+@media(max-width:900px){.profile-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.resume-topbar-inner{gap:8px}.resume-actions{width:100%;justify-content:flex-start;margin-left:0}.resume-actions .appearance-controls{margin-left:auto}.profile-directory-grid{grid-template-columns:1fr 1fr}.profile-directory-card{min-height:220px;padding:15px}.profile-directory-top{align-items:flex-start;flex-direction:column}.profile-directory-category{text-align:left}}
+@media(max-width:420px){.profile-directory-grid{grid-template-columns:1fr}.profile-directory-card{min-height:unset}.resume-actions{gap:7px}}
+@media print{.resume-actions .appearance-controls{display:none!important}}
