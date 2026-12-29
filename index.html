@@ -46,9 +46,13 @@
         <span class="brand-mark">DS</span>
         <span class="brand-name">DARSHAN S S<span class="brand-sub">SECURITY / SYSTEMS / SOFTWARE</span></span>
       </a>
-      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
-        <span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Light</span>
-      </button>
+      <div class="appearance-controls" aria-label="Appearance settings">
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Light</span>
+        </button>
+        <label class="appearance-select font-control"><span aria-hidden="true">Aa</span><select id="font-select" aria-label="Typeface"><option value="sans">Sans</option><option value="editorial">Editorial</option><option value="mono">Mono</option></select></label>
+        <label class="appearance-select accent-control"><span class="accent-dot" aria-hidden="true"></span><select id="accent-select" aria-label="Accent colour"><option value="ocean">Ocean</option><option value="violet">Violet</option><option value="mint">Mint</option></select></label>
+      </div>
       <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation">
         <span></span><span></span>
       </button>
@@ -69,36 +73,57 @@
     <section class="hero section-shell" id="home">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> CYBERSECURITY-FOCUSED ENGINEERING PORTFOLIO</p>
-          <h1>Build with clarity.<br><span class="headline-accent">Secure by design.</span></h1>
-          <p class="hero-lead">I’m Darshan S S — an Electronics and Communication Engineering graduate focused on defensive cybersecurity, systems engineering and reliable software.</p>
-          <p class="hero-support">I turn practical problem statements into auditable tools, clear technical evidence and maintainable engineering workflows.</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> CYBERSECURITY · INFORMATION SECURITY · SYSTEMS</p>
+          <h1>Secure systems.<br><span class="headline-accent">Clear evidence.</span><br>Practical engineering.</h1>
+          <p class="hero-lead">I’m Darshan S S — an Electronics and Communication Engineering graduate building toward a career in cybersecurity and information security.</p>
+          <p class="hero-support">My work focuses on defensive security, Linux and Windows visibility, security testing fundamentals, DevSecOps and safer AI-assisted workflows. I turn technical problem statements into bounded tools, test evidence and clear documentation.</p>
+          <div class="hero-roles" aria-label="Target areas">
+            <span>Junior Security Analyst</span><span>SOC / Blue Team</span><span>Cybersecurity Engineering</span><span>DevSecOps</span>
+          </div>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Explore selected work <span aria-hidden="true">↘</span></a>
-            <a class="button button-secondary" href="resume.html">View résumé <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="evidence.html">Documents & credentials <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#projects">Explore security projects <span aria-hidden="true">↘</span></a>
+            <a class="button button-secondary" href="resume.html">Résumé / Save PDF <span aria-hidden="true">↗</span></a>
+            <a class="button button-tertiary" href="mailto:darshan13302@gmail.com">Email me <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="hero-meta">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Based in Bengaluru, India</span>
-            <span class="meta-separator">/</span>
-            <span>Open to early-career engineering opportunities</span>
+          <div class="hero-social-links" aria-label="Featured public profiles">
+            <a href="https://www.linkedin.com/in/darshan-ss-dss/" target="_blank" rel="noopener noreferrer"><img src="assets/brands/linkedin.svg" alt="LinkedIn logo"><span>LinkedIn</span></a>
+            <a href="https://github.com/DARSHAN13302" target="_blank" rel="noopener noreferrer"><img src="assets/brands/github.svg" alt="GitHub logo"><span>GitHub</span></a>
+            <a href="https://tryhackme.com/p/pes1ug20ec352" target="_blank" rel="noopener noreferrer"><img src="assets/brands/tryhackme.svg" alt="TryHackMe logo"><span>TryHackMe</span></a>
+            <a href="https://app.hackthebox.com/profile/overview/pes1ug20ec352" target="_blank" rel="noopener noreferrer"><img src="assets/brands/hackthebox.svg" alt="Hack The Box logo"><span>Hack The Box</span></a>
           </div>
+          <div class="hero-meta"><span class="status-dot" aria-hidden="true"></span><span>Bengaluru, India</span><span class="meta-separator">/</span><span>Open to early-career cybersecurity opportunities</span></div>
         </div>
 
-        <aside class="focus-panel" aria-label="Current engineering focus">
-          <div class="focus-panel-heading">
-            <span class="focus-kicker">CURRENT FOCUS</span>
-            <span class="focus-indicator"><span aria-hidden="true"></span> Learning and building</span>
+        <aside class="focus-panel hero-identity-panel" aria-label="Cybersecurity engineering profile">
+          <div class="hero-identity-head">
+            <div class="identity-avatar" aria-hidden="true">DS</div>
+            <div class="identity-copy"><span class="identity-kicker">ENGINEERING PORTFOLIO / 2026</span><strong>Darshan S S</strong><small>Cybersecurity · Systems · Software</small></div>
+            <span class="identity-status"><span></span> Building</span>
           </div>
-          <div class="focus-list">
-            <div class="focus-row"><span class="focus-number">01</span><div><h2>Defensive security</h2><p>Auditing, security fundamentals and clear findings.</p></div></div>
-            <div class="focus-row"><span class="focus-number">02</span><div><h2>Systems visibility</h2><p>Linux and Windows monitoring with useful context.</p></div></div>
-            <div class="focus-row"><span class="focus-number">03</span><div><h2>Reliable software</h2><p>Maintainable tools, testing and repeatable delivery.</p></div></div>
-            <div class="focus-row"><span class="focus-number">04</span><div><h2>Responsible AI</h2><p>Safer agent workflows and practical automation.</p></div></div>
+          <img class="hero-workbench" src="assets/security-workbench.svg" alt="Illustration of a security engineering workbench with connected systems, audit signals and a defensive shield.">
+          <div class="hero-focus-grid">
+            <div><span>01 / DEFENSIVE SECURITY</span><strong>Audit & assess</strong></div>
+            <div><span>02 / ENDPOINT VISIBILITY</span><strong>Linux & Windows</strong></div>
+            <div><span>03 / ENGINEERING</span><strong>Build & test</strong></div>
+            <div><span>04 / AI SECURITY</span><strong>Bounded automation</strong></div>
           </div>
-          <p class="focus-panel-note">Defensive by default. Evidence before claims.</p>
+          <p class="focus-panel-note"><span aria-hidden="true">🛡️</span> Defensive by default. Evidence before claims.</p>
         </aside>
+      </div>
+    </section>
+    <section class="ecosystem-band" aria-label="Technology and security ecosystems">
+      <div class="container ecosystem-inner">
+        <p class="ecosystem-label">TOOLS & ECOSYSTEMS</p>
+        <div class="ecosystem-logos">
+          <span><img src="assets/brands/python.svg" alt="Python logo">Python</span>
+          <span><img src="assets/brands/kalilinux.svg" alt="Kali Linux logo">Kali Linux</span>
+          <span><img src="assets/brands/linux.svg" alt="Linux logo">Linux</span>
+          <span><img src="assets/brands/owasp.svg" alt="OWASP logo">OWASP</span>
+          <span><img src="assets/brands/docker.svg" alt="Docker logo">Docker</span>
+          <span><img src="assets/brands/kubernetes.svg" alt="Kubernetes logo">Kubernetes</span>
+          <span><img src="assets/brands/githubactions.svg" alt="GitHub Actions logo">GitHub Actions</span>
+          <span><img src="assets/brands/postgresql.svg" alt="PostgreSQL logo">PostgreSQL</span>
+        </div>
       </div>
     </section>
 
@@ -150,11 +175,7 @@
 
         <div class="project-grid" id="project-grid">
           <article class="project-card project-featured" data-category="security">
-            <div class="project-visual visual-linux" aria-hidden="true">
-              <span class="visual-index">01 / PROJECT</span>
-              <span class="visual-mark">LA</span>
-              <span class="visual-code">LINUX SECURITY</span>
-            </div>
+           <div class="project-visual visual-linux"><img class="project-cover" src="assets/linux-auditor-cover.svg" alt="Linux Privilege Auditor project artwork showing a read-only Linux audit report." loading="lazy"></div>
             <div class="project-content">
               <div class="project-title-row"><span class="project-type">DEFENSIVE SECURITY</span><span class="project-status status-progress">IN DEVELOPMENT</span></div>
               <h3>Linux Privilege Auditor</h3>
@@ -167,11 +188,7 @@
           </article>
 
           <article class="project-card" data-category="security systems">
-            <div class="project-visual visual-endpoint" aria-hidden="true">
-              <span class="visual-index">02 / PROJECT</span>
-              <span class="visual-mark">EG</span>
-              <span class="visual-code">WINDOWS ENDPOINTS</span>
-            </div>
+            <div class="project-visual visual-endpoint"><img class="project-cover" src="assets/endpointguard-cover.svg" alt="EndpointGuard project artwork showing a Windows process tree and service inventory." loading="lazy"></div>
             <div class="project-content">
               <div class="project-title-row"><span class="project-type">ENDPOINT VISIBILITY</span><span class="project-status status-progress">IN DEVELOPMENT</span></div>
               <h3>EndpointGuard</h3>
@@ -183,12 +200,32 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="security software">
-            <div class="project-visual visual-aegis" aria-hidden="true">
-              <span class="visual-index">03 / PROJECT</span>
-              <span class="visual-mark">AO</span>
-              <span class="visual-code">AI SECURITY</span>
+                    <article class="project-card" data-category="security systems">
+            <div class="project-visual visual-usb"><img class="project-cover" src="assets/usb-sentinel-cover.svg" alt="USB Sentinel removable-media inventory and simulation-only policy project cover." loading="lazy"></div>
+            <div class="project-content">
+              <div class="project-title-row"><span class="project-type">REMOVABLE-MEDIA SECURITY</span><span class="project-status status-prototype">LOCAL PROTOTYPE</span></div>
+              <h3>USB Sentinel — Device Control & Monitoring Framework</h3>
+              <p>A local-first prototype for removable-storage inventory, connection-event logging and policy evaluation across Linux and Windows.</p>
+              <div class="project-detail"><strong>Implemented</strong><span>Read-only inventory, bounded polling, VID/PID rules and JSONL events</span></div>
+              <div class="project-detail"><strong>Important limit</strong><span>Policy decisions are simulation-only; no USB ports or OS access are blocked.</span></div>
+              <div class="tag-list"><span>Python</span><span>Linux / Windows</span><span>Endpoint Visibility</span><span>7 local tests</span></div>
+              <a class="project-link" href="https://github.com/DARSHAN13302/soshida-portfolio/tree/main/projects/usb-device-control-monitoring-framework" target="_blank" rel="noopener noreferrer">View project source ↗</a>
             </div>
+          </article>
+          <article class="project-card" data-category="security software">
+            <div class="project-visual visual-spol"><img class="project-cover" src="assets/safe-payload-lab-cover.svg" alt="Safe Payload Obfuscation Lab cover artwork showing inert text validation, normalization and synthetic re-scan." loading="lazy"></div>
+            <div class="project-content">
+              <div class="project-title-row"><span class="project-type">DEFENSIVE SECURITY LAB</span><span class="project-status status-complete">V1.0 RELEASE</span></div>
+              <h3>Safe Payload Obfuscation Lab</h3>
+              <p>A bounded Python lab for reversible text representation and defensive normalization. It accepts only three fixed printable <code>LAB:</code> markers.</p>
+              <div class="project-detail"><strong>Workflow</strong><span>Validate → Transform → Normalize → Synthetic re-scan</span></div>
+              <div class="project-detail"><strong>Safety</strong><span>No executable payloads, process execution, network transfer or real AV/EDR evasion testing</span></div>
+              <div class="tag-list"><span>Python</span><span>Unit Tests</span><span>JSON Reports</span><span>CI / CodeQL</span></div>
+              <a class="project-link" href="https://github.com/DARSHAN13302/safe-payload-obfuscation-lab" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+            </div>
+          </article>
+<article class="project-card" data-category="security software">
+            <div class="project-visual visual-aegis"><img class="project-cover" src="assets/aegisops-cover.svg" alt="AegisOps defensive security operations prototype cover artwork." loading="lazy"></div>
             <div class="project-content">
               <div class="project-title-row"><span class="project-type">AI SECURITY CONCEPT</span><span class="project-status status-prototype">PROTOTYPE</span></div>
               <h3>AegisOps</h3>
@@ -201,11 +238,7 @@
           </article>
 
           <article class="project-card" data-category="software systems">
-            <div class="project-visual visual-society" aria-hidden="true">
-              <span class="visual-index">04 / PROJECT</span>
-              <span class="visual-mark">SD</span>
-              <span class="visual-code">PLATFORM SYSTEMS</span>
-            </div>
+            <div class="project-visual visual-society"><img class="project-cover" src="assets/societydesk-cover.svg" alt="SocietyDesk platform engineering case study cover artwork." loading="lazy"></div>
             <div class="project-content">
               <div class="project-title-row"><span class="project-type">PLATFORM ENGINEERING</span><span class="project-status status-progress">EARLY DEVELOPMENT</span></div>
               <h3>SocietyDesk</h3>
@@ -218,11 +251,7 @@
           </article>
 
           <article class="project-card" data-category="software">
-            <div class="project-visual visual-spoke" aria-hidden="true">
-              <span class="visual-index">05 / PROJECT</span>
-              <span class="visual-mark">SP</span>
-              <span class="visual-code">APPLICATION DESIGN</span>
-            </div>
+            <div class="project-visual visual-spoke"><img class="project-cover" src="assets/spoke-cover.svg" alt="Spoke campus bicycle parking reservation prototype cover artwork." loading="lazy"></div>
             <div class="project-content">
               <div class="project-title-row"><span class="project-type">APPLICATION PROTOTYPE</span><span class="project-status status-prototype">PROTOTYPE</span></div>
               <h3>Spoke</h3>
@@ -398,7 +427,21 @@
             <p>Cognifyz repository records Tasks 1–8 and includes verification scripts and captured output for the engineering suite.</p>
             <a href="https://github.com/DARSHAN13302/fullstack-cognitive-Cognifyz" target="_blank" rel="noopener noreferrer">Review task evidence ↗</a>
           </article>
+                    <article class="achievement-card">
+            <span class="achievement-number">7/7</span>
+            <span class="achievement-label">USB SENTINEL LOCAL TESTS</span>
+            <h3>Removable-media monitoring prototype</h3>
+            <p>Seven automated tests passed against synthetic inventory and policy fixtures. Physical-device and native Windows validation remain pending; decisions are simulation-only.</p>
+            <a href="https://github.com/DARSHAN13302/soshida-portfolio/tree/main/projects/usb-device-control-monitoring-framework" target="_blank" rel="noopener noreferrer">Review validation record ↗</a>
+          </article>
           <article class="achievement-card">
+            <span class="achievement-number">3</span>
+            <span class="achievement-label">FIXED INERT LAB MARKERS</span>
+            <h3>Safe Payload Obfuscation Lab</h3>
+            <p>Reversible text-only transformations and normalization tests using a strict three-sample allow-list. The release test suite records 62 passing tests.</p>
+            <a href="https://github.com/DARSHAN13302/safe-payload-obfuscation-lab" target="_blank" rel="noopener noreferrer">Review source and CI ↗</a>
+          </article>
+<article class="achievement-card">
             <span class="achievement-number">5/5</span>
             <span class="achievement-label">PORTFOLIO CI CHECKS</span>
             <h3>Automated delivery baseline</h3>
@@ -502,37 +545,40 @@
         </div>
         <div class="profile-grid">
           <a class="profile-card" href="https://github.com/DARSHAN13302" target="_blank" rel="noopener noreferrer">
-            <span class="profile-icon">GH</span><span class="profile-category">CODE / OPEN SOURCE</span><h3>GitHub</h3><p>@DARSHAN13302</p><span class="profile-open">Repositories & source code ↗</span>
+            <span class="profile-icon"><img src="assets/brands/github.svg" alt="GitHub logo"></span><span class="profile-category">CODE / OPEN SOURCE</span><h3>GitHub</h3><p>@DARSHAN13302</p><span class="profile-open">Repositories & source code ↗</span>
           </a>
           <a class="profile-card" href="https://www.linkedin.com/in/darshan-ss-dss/" target="_blank" rel="noopener noreferrer">
-            <span class="profile-icon">in</span><span class="profile-category">PROFESSIONAL NETWORK</span><h3>LinkedIn</h3><p>darshan-ss-dss</p><span class="profile-open">Experience & professional updates ↗</span>
+            <span class="profile-icon"><img src="assets/brands/linkedin.svg" alt="LinkedIn logo"></span><span class="profile-category">PROFESSIONAL NETWORK</span><h3>LinkedIn</h3><p>darshan-ss-dss</p><span class="profile-open">Experience & professional updates ↗</span>
           </a>
           <a class="profile-card" href="https://tryhackme.com/p/pes1ug20ec352" target="_blank" rel="noopener noreferrer">
-            <span class="profile-icon">THM</span><span class="profile-category">CYBERSECURITY LABS</span><h3>TryHackMe</h3><p>pes1ug20ec352</p><span class="profile-open">Rooms & learning profile ↗</span>
+            <span class="profile-icon"><img src="assets/brands/tryhackme.svg" alt="TryHackMe logo"></span><span class="profile-category">CYBERSECURITY LABS</span><h3>TryHackMe</h3><p>pes1ug20ec352</p><span class="profile-open">Rooms & learning profile ↗</span>
           </a>
           <a class="profile-card" href="https://app.hackthebox.com/profile/overview/pes1ug20ec352" target="_blank" rel="noopener noreferrer">
-            <span class="profile-icon">HTB</span><span class="profile-category">CYBERSECURITY LABS</span><h3>Hack The Box</h3><p>pes1ug20ec352</p><span class="profile-open">Labs & profile ↗</span>
+            <span class="profile-icon"><img src="assets/brands/hackthebox.svg" alt="Hack The Box logo"></span><span class="profile-category">CYBERSECURITY LABS</span><h3>Hack The Box</h3><p>pes1ug20ec352</p><span class="profile-open">Labs & profile ↗</span>
           </a>
           <a class="profile-card" href="https://leetcode.com/u/darshan13302/" target="_blank" rel="noopener noreferrer">
-            <span class="profile-icon">LC</span><span class="profile-category">ALGORITHMS / DSA</span><h3>LeetCode</h3><p>darshan13302</p><span class="profile-open">Problem-solving profile ↗</span>
+            <span class="profile-icon"><img src="assets/brands/leetcode.svg" alt="LeetCode logo"></span><span class="profile-category">ALGORITHMS / DSA</span><h3>LeetCode</h3><p>darshan13302</p><span class="profile-open">Problem-solving profile ↗</span>
           </a>
           <a class="profile-card" href="https://www.hackerrank.com/profile/pes1ug20ec352" target="_blank" rel="noopener noreferrer">
-            <span class="profile-icon">HR</span><span class="profile-category">PROGRAMMING</span><h3>HackerRank</h3><p>pes1ug20ec352</p><span class="profile-open">Skills & challenges ↗</span>
+            <span class="profile-icon"><img src="assets/brands/hackerrank.svg" alt="HackerRank logo"></span><span class="profile-category">PROGRAMMING</span><h3>HackerRank</h3><p>pes1ug20ec352</p><span class="profile-open">Skills & challenges ↗</span>
           </a>
           <a class="profile-card" href="https://www.geeksforgeeks.org/user/pes1ug20ec352/" target="_blank" rel="noopener noreferrer">
-            <span class="profile-icon">GFG</span><span class="profile-category">COMPUTER SCIENCE</span><h3>GeeksforGeeks</h3><p>pes1ug20ec352</p><span class="profile-open">Practice profile ↗</span>
+            <span class="profile-icon"><img src="assets/brands/geeksforgeeks.svg" alt="GeeksforGeeks logo"></span><span class="profile-category">COMPUTER SCIENCE</span><h3>GeeksforGeeks</h3><p>pes1ug20ec352</p><span class="profile-open">Practice profile ↗</span>
           </a>
           <a class="profile-card" href="https://www.freecodecamp.org/soshida" target="_blank" rel="noopener noreferrer">
-            <span class="profile-icon">fCC</span><span class="profile-category">WEB / DEVELOPER LEARNING</span><h3>freeCodeCamp</h3><p>soshida</p><span class="profile-open">Learning profile ↗</span>
+            <span class="profile-icon"><img src="assets/brands/freecodecamp.svg" alt="freeCodeCamp logo"></span><span class="profile-category">WEB / DEVELOPER LEARNING</span><h3>freeCodeCamp</h3><p>soshida</p><span class="profile-open">Learning profile ↗</span>
           </a>
           <a class="profile-card" href="https://x.com/DarshanPes13302" target="_blank" rel="noopener noreferrer">
-            <span class="profile-icon">𝕏</span><span class="profile-category">PUBLIC UPDATES</span><h3>X</h3><p>@DarshanPes13302</p><span class="profile-open">Posts & updates ↗</span>
+            <span class="profile-icon"><img src="assets/brands/x.svg" alt="X logo"></span><span class="profile-category">PUBLIC UPDATES</span><h3>X</h3><p>@DarshanPes13302</p><span class="profile-open">Posts & updates ↗</span>
           </a>
           <a class="profile-card" href="https://bsky.app/profile/dss20ec352.bsky.social" target="_blank" rel="noopener noreferrer">
-            <span class="profile-icon">BS</span><span class="profile-category">PUBLIC UPDATES</span><h3>Bluesky</h3><p>dss20ec352</p><span class="profile-open">Posts & updates ↗</span>
+            <span class="profile-icon"><img src="assets/brands/bluesky.svg" alt="Bluesky logo"></span><span class="profile-category">PUBLIC UPDATES</span><h3>Bluesky</h3><p>dss20ec352</p><span class="profile-open">Posts & updates ↗</span>
           </a>
-          <div class="profile-card profile-card-pending">
-            <span class="profile-icon">C</span><span class="profile-category">CREDENTIAL BADGES</span><h3>Credly</h3><p>11 badges reported</p><span class="profile-open">Public collection URL to be added</span>
+                    <div class="profile-card profile-card-pending">
+            <span class="profile-icon"><img src="assets/brands/hackerone.svg" alt="HackerOne logo"></span><span class="profile-category">BUG BOUNTY / DISCLOSURE</span><h3>HackerOne</h3><p>Public profile not linked</p><span class="profile-open">Add your profile URL to activate</span>
+          </div>
+<div class="profile-card profile-card-pending">
+            <span class="profile-icon"><img src="assets/brands/credly.svg" alt="Credly logo"></span><span class="profile-category">CREDENTIAL BADGES</span><h3>Credly</h3><p>11 badges reported</p><span class="profile-open">Public collection URL to be added</span>
           </div>
         </div>
         <p class="profile-disclosure">Profile destinations are based on the handles recorded for these accounts. Confirm that each profile is public and resolves to the correct account before sharing this page widely.</p>
@@ -548,6 +594,8 @@
         </div>
         <div class="contact-panel">
           <a class="contact-row" href="mailto:darshan13302@gmail.com"><span>Email</span><strong>darshan13302@gmail.com</strong><b aria-hidden="true">↗</b></a>
+          <button class="contact-copy-button" type="button" data-copy="darshan13302@gmail.com">Copy email address <span aria-hidden="true">⧉</span></button>
+          <span class="copy-feedback" aria-live="polite" id="copy-feedback"></span>
           <a class="contact-row" href="https://www.linkedin.com/in/darshan-ss-dss/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>darshan-ss-dss</strong><b aria-hidden="true">↗</b></a>
           <a class="contact-row" href="https://github.com/DARSHAN13302" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>DARSHAN13302</strong><b aria-hidden="true">↗</b></a>
           <a class="contact-resume" href="resume.html">Open printable résumé <span aria-hidden="true">→</span></a>
